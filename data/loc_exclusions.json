@@ -1,0 +1,26 @@
+[
+  {
+    "name": "unittest",
+    "files": 1156,
+    "physical_lines": 388430,
+    "code_lines": 265446,
+    "removed_lines": 122984,
+    "code_percent": 68.34
+  },
+  {
+    "name": "unit-tests",
+    "files": 51,
+    "physical_lines": 4187,
+    "code_lines": 3301,
+    "removed_lines": 886,
+    "code_percent": 78.84
+  },
+  {
+    "name": "unit-test",
+    "files": 3,
+    "physical_lines": 865,
+    "code_lines": 532,
+    "removed_lines": 333,
+    "code_percent": 61.5
+  }
+]

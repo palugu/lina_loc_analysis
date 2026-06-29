@@ -1,0 +1,23 @@
+{
+  "components": [
+    {
+      "name": "NAT",
+      "description": "Initial NAT component scope. Keep data-plane as a clean directory include, and maintain mixed control-plane coverage with file patterns under Xpix/pix and Xpix/pix/cmd.",
+      "include_paths": [
+        "data-plane"
+      ],
+      "include_file_patterns": [
+        "Xpix/pix/*nat*.[ch]",
+        "Xpix/pix/*xlate*.[ch]",
+        "Xpix/pix/dnat.[ch]",
+        "Xpix/pix/static.[ch]",
+        "Xpix/pix/poolip.[ch]",
+        "Xpix/pix/parse_xlate.[ch]",
+        "Xpix/pix/reg_ipnat.[ch]",
+        "Xpix/pix/cmd/*nat*.[ch]",
+        "Xpix/pix/cmd/*xlate*.[ch]"
+      ],
+      "notes": "Add or remove include_file_patterns as NAT ownership is refined in the mixed Xpix/pix control-plane folder. Patterns are matched against repository-relative paths. Overlapping matches are counted once."
+    }
+  ]
+}
