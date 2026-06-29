@@ -131,6 +131,11 @@ def directory_level(name: str) -> int:
     return 0 if name == "." else name.count("/") + 1
 
 
+def parent_name(name: str) -> str:
+  parent = Path(name).parent.as_posix()
+  return "" if parent == "." else parent
+
+
 def row_dict(name: str, stats: LocStats, level: int | None = None) -> dict[str, object]:
     row: dict[str, object] = {
         "name": name,
@@ -160,11 +165,12 @@ def write_csv(path: Path, rows: list[dict[str, object]], fieldnames: list[str]) 
         writer.writerows(rows)
 
 
-def build_data() -> tuple[LocStats, dict[str, LocStats], dict[str, LocStats], dict[str, LocStats]]:
+def build_data() -> tuple[LocStats, dict[str, LocStats], dict[str, LocStats], dict[str, LocStats], dict[str, LocStats]]:
   total = LocStats()
   by_extension: dict[str, LocStats] = defaultdict(LocStats)
   by_directory: dict[str, LocStats] = defaultdict(LocStats)
   by_exclusion: dict[str, LocStats] = defaultdict(LocStats)
+  by_file: dict[str, LocStats] = {}
 
   for path in iter_candidate_files():
     stats = count_file(path)
@@ -176,13 +182,14 @@ def build_data() -> tuple[LocStats, dict[str, LocStats], dict[str, LocStats], di
     relative = path.relative_to(ROOT)
     total.add_stats(stats)
     by_extension[path.suffix].add_stats(stats)
+    by_file[relative.as_posix()] = stats
     for directory in directory_chain(relative):
       by_directory[directory].add_stats(stats)
 
-  return total, dict(by_extension), dict(by_directory), dict(by_exclusion)
+  return total, dict(by_extension), dict(by_directory), dict(by_exclusion), by_file
 
 
-def make_payload(total: LocStats, by_extension: dict[str, LocStats], by_directory: dict[str, LocStats], by_exclusion: dict[str, LocStats]) -> dict[str, object]:
+def make_payload(total: LocStats, by_extension: dict[str, LocStats], by_directory: dict[str, LocStats], by_exclusion: dict[str, LocStats], by_file: dict[str, LocStats]) -> dict[str, object]:
     extension_rows = [row_dict(name, stats) for name, stats in by_extension.items()]
     extension_rows.sort(key=lambda row: (-int(row["code_lines"]), str(row["name"])))
 
@@ -193,6 +200,16 @@ def make_payload(total: LocStats, by_extension: dict[str, LocStats], by_director
         row for row in all_directory_rows if 1 <= int(row["level"]) <= MAX_DIRECTORY_LEVEL
     ]
     directory_level_rows.sort(key=lambda row: (-int(row["code_lines"]), int(row["level"]), str(row["name"])))
+
+    file_rows = [row_dict(name, stats, directory_level(name)) | {"kind": "file", "parent": parent_name(name)} for name, stats in by_file.items()]
+    file_rows.sort(key=lambda row: str(row["name"]))
+
+    tree_rows = [
+      row | {"kind": "dir", "parent": parent_name(str(row["name"]))}
+      for row in all_directory_rows
+      if row["name"] != "."
+    ] + file_rows
+    tree_rows.sort(key=lambda row: (str(row["name"]).lower(), 1 if row["kind"] == "file" else 0, str(row["name"])))
 
     exclusion_rows = [row_dict(name, stats) for name, stats in by_exclusion.items()]
     exclusion_rows.sort(key=lambda row: (-int(row["code_lines"]), str(row["name"])))
@@ -221,6 +238,8 @@ def make_payload(total: LocStats, by_extension: dict[str, LocStats], by_director
         "extension_rows": extension_rows,
         "all_directory_rows": all_directory_rows,
         "directory_level_rows": directory_level_rows,
+        "file_rows": file_rows,
+        "tree_rows": tree_rows,
         "exclusion_rows": exclusion_rows,
     }
 
@@ -231,14 +250,20 @@ def write_data_files(payload: dict[str, object]) -> None:
     extension_rows = payload["extension_rows"]
     all_directory_rows = payload["all_directory_rows"]
     directory_level_rows = payload["directory_level_rows"]
+    file_rows = payload["file_rows"]
+    tree_rows = payload["tree_rows"]
     exclusion_rows = payload["exclusion_rows"]
 
     (DATA_DIR / "loc_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     (DATA_DIR / "loc_by_directory.json").write_text(json.dumps(directory_level_rows, indent=2) + "\n")
+    (DATA_DIR / "loc_by_file.json").write_text(json.dumps(file_rows, indent=2) + "\n")
+    (DATA_DIR / "loc_tree.json").write_text(json.dumps(tree_rows, indent=2) + "\n")
     (DATA_DIR / "loc_exclusions.json").write_text(json.dumps(exclusion_rows, indent=2) + "\n")
     write_csv(DATA_DIR / "loc_by_extension.csv", extension_rows, ["name", "files", "physical_lines", "code_lines", "removed_lines", "code_percent"])
     write_csv(DATA_DIR / "loc_by_directory.csv", all_directory_rows, ["name", "level", "files", "physical_lines", "code_lines", "removed_lines", "code_percent"])
     write_csv(DATA_DIR / "loc_by_directory_levels_1_4.csv", directory_level_rows, ["name", "level", "files", "physical_lines", "code_lines", "removed_lines", "code_percent"])
+    write_csv(DATA_DIR / "loc_by_file.csv", file_rows, ["name", "kind", "parent", "level", "files", "physical_lines", "code_lines", "removed_lines", "code_percent"])
+    write_csv(DATA_DIR / "loc_tree.csv", tree_rows, ["name", "kind", "parent", "level", "files", "physical_lines", "code_lines", "removed_lines", "code_percent"])
     write_csv(DATA_DIR / "loc_exclusions.csv", exclusion_rows, ["name", "files", "physical_lines", "code_lines", "removed_lines", "code_percent"])
 
 
@@ -267,14 +292,40 @@ def html_rows(rows: list[dict[str, object]], include_level: bool = False) -> str
     return "\n".join(output)
 
 
+def tree_html_rows(rows: list[dict[str, object]]) -> str:
+    output = []
+    for row in rows:
+        name = escape(str(row["name"]), quote=True)
+        kind = escape(str(row["kind"]), quote=True)
+        parent = escape(str(row["parent"]), quote=True)
+        level = int(row["level"])
+        label = Path(str(row["name"])).name
+        indent = max(0, level - 1) * 18
+        initial_style = '' if level == 1 else ' style="display: none"'
+        output.append(
+          f'<tr data-name="{name}" data-parent="{parent}" data-kind="{kind}" data-level="{level}"{initial_style}>'
+            f'<td class="select-cell"><input type="checkbox" class="tree-check" data-name="{name}" aria-label="Select {name}"></td>'
+            f'<td><div class="tree-name" style="padding-left: {indent}px"><button type="button" class="tree-toggle" aria-label="Expand {name}">+</button><span class="kind-badge">{kind}</span><span title="{name}">{escape(label)}</span></div></td>'
+            f'<td class="num">{level}</td>'
+            f'<td class="num">{fmt(int(row["files"]))}</td>'
+            f'<td class="num">{fmt(int(row["physical_lines"]))}</td>'
+            f'<td class="num">{fmt(int(row["code_lines"]))}</td>'
+            f'<td class="num">{fmt(int(row["removed_lines"]))}</td>'
+            f'<td class="num">{pct(float(row["code_percent"]))}</td>'
+            "</tr>"
+        )
+    return "\n".join(output)
+
+
 def write_html(payload: dict[str, object]) -> None:
     summary = payload["summary"]
     totals = summary["totals"]
     excluded_totals = summary["excluded_totals"]
     extension_rows = payload["extension_rows"]
     directory_rows = payload["directory_level_rows"]
+    tree_rows = payload["tree_rows"]
     exclusion_rows = payload["exclusion_rows"]
-    directory_data_json = json.dumps(directory_rows, separators=(",", ":"))
+    tree_data_json = json.dumps(tree_rows, separators=(",", ":"))
     totals_json = json.dumps(totals, separators=(",", ":"))
     total_code = int(totals["code_lines"])
     c_only = sum(int(row["code_lines"]) for row in extension_rows if row["name"] in {".c", ".h"})
@@ -320,7 +371,7 @@ def write_html(payload: dict[str, object]) -> None:
     .example {{ border: 1px solid var(--line); border-radius: 8px; background: #fbfdff; padding: 14px; }}
     .example strong {{ display: block; color: var(--navy); font-size: 14px; margin-bottom: 7px; }}
     .example p {{ margin: 0; color: var(--muted); font-size: 13px; }}
-    .filters {{ display: grid; grid-template-columns: minmax(220px, 1fr) 150px 160px 210px; gap: 10px; margin-bottom: 12px; }}
+    .filters {{ display: grid; grid-template-columns: minmax(220px, 1fr) 150px 150px 160px 210px; gap: 10px; margin-bottom: 12px; }}
     .filters input, .filters select {{ width: 100%; min-height: 36px; border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; font: inherit; color: var(--ink); background: #fff; }}
     .table-actions {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }}
     .table-actions button {{ min-height: 34px; border: 1px solid var(--line); border-radius: 7px; background: #fbfdff; color: var(--navy); font: inherit; font-weight: 800; padding: 7px 10px; cursor: pointer; }}
@@ -331,7 +382,12 @@ def write_html(payload: dict[str, object]) -> None:
     tbody tr:last-child td {{ border-bottom: 0; }}
     td.num, th.num {{ text-align: right; font-variant-numeric: tabular-nums; }}
     .select-cell {{ width: 44px; text-align: center; }}
-    .dir-check {{ width: 16px; height: 16px; cursor: pointer; }}
+    .tree-check {{ width: 16px; height: 16px; cursor: pointer; }}
+    .tree-name {{ display: flex; align-items: center; gap: 7px; min-width: 260px; }}
+    .tree-toggle {{ width: 22px; height: 22px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--navy); font: inherit; font-weight: 900; line-height: 18px; cursor: pointer; }}
+    .tree-toggle.empty {{ visibility: hidden; }}
+    .kind-badge {{ min-width: 34px; padding: 2px 6px; border-radius: 999px; background: #edf3f9; color: var(--muted); font-size: 10px; font-weight: 900; text-transform: uppercase; text-align: center; }}
+    tr[data-kind="file"] .kind-badge {{ background: #fff4d8; color: #76550d; }}
     .callout {{ border-left: 5px solid var(--gold); background: #fffaf0; padding: 13px 14px; border-radius: 8px; color: #4a3a16; font-size: 13px; }}
     .method code {{ display: block; white-space: pre-wrap; overflow-wrap: anywhere; background: #edf3f9; color: #12304a; border-radius: 8px; padding: 12px; font-size: 12px; line-height: 1.4; }}
     @media (max-width: 900px) {{ header, .content {{ padding-left: 22px; padding-right: 22px; }} .metrics, .two-col, .filters, .examples {{ grid-template-columns: 1fr; }} table {{ font-size: 12px; }} th, td {{ padding: 8px; }} }}
@@ -361,7 +417,7 @@ def write_html(payload: dict[str, object]) -> None:
             <div class=\"bar-row\"><div class=\"bar-label\"><span>C-only code lines (.c + .h)</span><span>{fmt(c_only)}</span></div><div class=\"bar code\"><i style=\"width: {c_only * 100.0 / total_code:.1f}%\"></i></div></div>
             <div class=\"bar-row\"><div class=\"bar-label\"><span>C++-family code lines</span><span>{fmt(cpp_family)}</span></div><div class=\"bar\"><i style=\"width: {cpp_family * 100.0 / total_code:.1f}%\"></i></div></div>
           </div>
-          <div class=\"callout\">Directory rollups are cumulative. Check a parent row to select its lower-level rows; adjusted totals count parent/child overlaps once.</div>
+          <div class=\"callout\">Directory rows are cumulative. File rows are selectable leaves. Adjusted totals count parent/child overlaps once.</div>
         </div>
       </section>
 
@@ -381,6 +437,10 @@ def write_html(payload: dict[str, object]) -> None:
             <a href=\"data/loc_by_directory.csv\">Full directory CSV</a>
             <a href=\"data/loc_by_directory_levels_1_4.csv\">Levels 1-4 CSV</a>
             <a href=\"data/loc_by_directory.json\">Levels 1-4 JSON</a>
+            <a href=\"data/loc_tree.csv\">Tree CSV</a>
+            <a href=\"data/loc_tree.json\">Tree JSON</a>
+            <a href=\"data/loc_by_file.csv\">File CSV</a>
+            <a href=\"data/loc_by_file.json\">File JSON</a>
             <a href=\"data/loc_by_extension.csv\">Extension CSV</a>
             <a href=\"data/loc_exclusions.csv\">Exclusion CSV</a>
             <a href=\"data/loc_exclusions.json\">Exclusion JSON</a>
@@ -392,8 +452,8 @@ def write_html(payload: dict[str, object]) -> None:
       <section>
         <h2>Usage Examples</h2>
         <div class=\"section-body examples\">
-          <div class=\"example\"><strong>Include only <code>data-plane</code></strong><p>Set the mode to <b>Include only checked directories</b>, search for <code>data-plane</code>, then check the <code>data-plane</code> row. The KPI cards adjust to show only that directory rollup.</p></div>
-          <div class=\"example\"><strong>Exclude <code>Xpix</code> and <code>ios_comp</code></strong><p>Keep the mode as <b>Exclude checked directories</b>, check the <code>Xpix</code> and <code>ios_comp</code> rows, and the KPI cards subtract both directory rollups from the scanned total.</p></div>
+          <div class=\"example\"><strong>Select a directory branch</strong><p>Expand <code>Xpix</code>, then <code>pix</code>, then <code>cmd</code>. Checking a directory uses that directory rollup for adjusted totals.</p></div>
+          <div class=\"example\"><strong>Select individual files</strong><p>Search for a file such as <code>nat.c</code> or expand its parent folders, then check the file row. File selections can be combined with directory selections.</p></div>
         </div>
       </section>
 
@@ -401,16 +461,17 @@ def write_html(payload: dict[str, object]) -> None:
         <h2>Directory Rollup Explorer</h2>
         <div class=\"section-body\">
           <div class=\"filters\">
-            <input id=\"dirSearch\" type=\"search\" placeholder=\"Filter directory path, for example data-plane or inspection\">
-            <select id=\"levelFilter\"><option value=\"\">All levels</option><option value=\"1\">Level 1</option><option value=\"2\">Level 2</option><option value=\"3\">Level 3</option><option value=\"4\">Level 4</option></select>
+            <input id=\"dirSearch\" type=\"search\" placeholder=\"Filter path, for example Xpix/pix/cmd or nat.c\">
+            <select id=\"kindFilter\"><option value=\"\">Directories and files</option><option value=\"dir\">Directories only</option><option value=\"file\">Files only</option></select>
+            <select id=\"levelFilter\"><option value=\"\">All levels</option><option value=\"1\">Level 1</option><option value=\"2\">Level 2</option><option value=\"3\">Level 3</option><option value=\"4\">Level 4</option><option value=\"5\">Level 5</option><option value=\"6\">Level 6</option></select>
             <select id=\"minCodeFilter\"><option value=\"0\">Any size</option><option value=\"10000\">10K+ code LOC</option><option value=\"100000\">100K+ code LOC</option><option value=\"500000\">500K+ code LOC</option><option value=\"1000000\">1M+ code LOC</option></select>
             <select id=\"modelMode\"><option value=\"exclude\">Exclude checked directories</option><option value=\"include\">Include only checked directories</option></select>
           </div>
-          <div class=\"table-actions\"><button type=\"button\" id=\"clearChecked\">Clear checked</button><button type=\"button\" id=\"checkVisible\">Check visible rows</button></div>
+          <div class=\"table-actions\"><button type=\"button\" id=\"clearChecked\">Clear checked</button><button type=\"button\" id=\"expandAll\">Expand all visible</button><button type=\"button\" id=\"collapseAll\">Collapse all</button><button type=\"button\" id=\"checkVisible\">Check visible rows</button></div>
           <div class=\"callout\" id=\"modelSummary\">No directories checked. Totals show the full scanned scope.</div>
           <table id=\"directoryTable\">
-            <thead><tr><th class=\"select-cell\">Use</th><th>Directory</th><th class=\"num\">Level</th><th class=\"num\">Files</th><th class=\"num\">Physical Lines</th><th class=\"num\">Code Lines</th><th class=\"num\">Removed</th><th class=\"num\">Code %</th></tr></thead>
-            <tbody>{html_rows(directory_rows, include_level=True)}</tbody>
+            <thead><tr><th class=\"select-cell\">Use</th><th>Path</th><th class=\"num\">Level</th><th class=\"num\">Files</th><th class=\"num\">Physical Lines</th><th class=\"num\">Code Lines</th><th class=\"num\">Removed</th><th class=\"num\">Code %</th></tr></thead>
+            <tbody>{tree_html_rows(tree_rows)}</tbody>
           </table>
         </div>
       </section>
@@ -444,27 +505,80 @@ def write_html(payload: dict[str, object]) -> None:
   </main>
   <script>
     const LOC_TOTALS = {totals_json};
-    const DIRECTORY_DATA = {directory_data_json};
+    const TREE_DATA = {tree_data_json};
     const rows = Array.from(document.querySelectorAll('#directoryTable tbody tr'));
-    const checks = Array.from(document.querySelectorAll('.dir-check'));
+    const checks = Array.from(document.querySelectorAll('.tree-check'));
     const search = document.getElementById('dirSearch');
+    const kindFilter = document.getElementById('kindFilter');
     const level = document.getElementById('levelFilter');
     const minCode = document.getElementById('minCodeFilter');
     const modelMode = document.getElementById('modelMode');
     const modelSummary = document.getElementById('modelSummary');
     const numberFormat = new Intl.NumberFormat('en-US');
     const pctFormat = new Intl.NumberFormat('en-US', {{ minimumFractionDigits: 1, maximumFractionDigits: 1 }});
-    const directoryByName = new Map(DIRECTORY_DATA.map(row => [row.name, row]));
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const rowByName = new Map(TREE_DATA.map(row => [row.name, row]));
+    const htmlRowByName = new Map(rows.map(row => [row.dataset.name, row]));
+    const childrenByParent = new Map();
+    const expanded = new Set();
+    TREE_DATA.forEach(row => {{
+      if (!childrenByParent.has(row.parent)) childrenByParent.set(row.parent, []);
+      childrenByParent.get(row.parent).push(row.name);
+    }});
 
     function numeric(text) {{ return Number(text.replace(/[^0-9.]/g, '')) || 0; }}
     function isChildPath(child, parent) {{ return child !== parent && child.startsWith(`${{parent}}/`); }}
-    function isAncestorPath(parent, child) {{ return parent !== child && child.startsWith(`${{parent}}/`); }}
-    function checkedNames() {{ return checks.filter(check => check.checked).map(check => check.dataset.dir); }}
+    function checkedNames() {{ return checks.filter(check => check.checked).map(check => check.dataset.name); }}
     function normalizedSelection(names) {{
       const sorted = [...new Set(names)].sort((left, right) => left.length - right.length || left.localeCompare(right));
       return sorted.filter((name, index) => !sorted.slice(0, index).some(parent => isChildPath(name, parent)));
     }}
-    function selectedRows() {{ return normalizedSelection(checkedNames()).map(name => directoryByName.get(name)).filter(Boolean); }}
+    function selectedRows() {{ return normalizedSelection(checkedNames()).map(name => rowByName.get(name)).filter(Boolean); }}
+    function ancestors(name) {{
+      const result = [];
+      let parent = rowByName.get(name)?.parent || '';
+      while (parent) {{
+        result.push(parent);
+        parent = rowByName.get(parent)?.parent || '';
+      }}
+      return result;
+    }}
+    function pathOpen(name) {{ return ancestors(name).every(parent => expanded.has(parent)); }}
+    function hasChildren(name) {{ return childrenByParent.has(name); }}
+    function checkForName(name) {{ return htmlRowByName.get(name)?.querySelector('.tree-check') || null; }}
+    function descendants(name) {{
+      const result = [];
+      const stack = [...(childrenByParent.get(name) || [])];
+      while (stack.length) {{
+        const child = stack.shift();
+        result.push(child);
+        stack.push(...(childrenByParent.get(child) || []));
+      }}
+      return result;
+    }}
+    function updateAncestorStates(name) {{
+      ancestors(name).forEach(parent => {{
+        const parentCheck = checkForName(parent);
+        const childNames = childrenByParent.get(parent) || [];
+        const childChecks = childNames.map(checkForName).filter(Boolean);
+        if (!parentCheck || !childChecks.length) return;
+        const allChecked = childChecks.every(check => check.checked && !check.indeterminate);
+        const someChecked = childChecks.some(check => check.checked || check.indeterminate);
+        parentCheck.checked = allChecked;
+        parentCheck.indeterminate = !allChecked && someChecked;
+      }});
+    }}
+    function setCheckedCascade(name, checked) {{
+      [name, ...descendants(name)].forEach(childName => {{
+        const check = checkForName(childName);
+        if (check) {{
+          check.checked = checked;
+          check.indeterminate = false;
+        }}
+      }});
+      updateAncestorStates(name);
+      updateTotals();
+    }}
     function sumRows(rowsToSum) {{
       return rowsToSum.reduce((total, row) => {{
         total.files += row.files;
@@ -489,7 +603,7 @@ def write_html(payload: dict[str, object]) -> None:
       document.getElementById('removedPctLabel').textContent = `${{pctFormat.format(removedPct)}}%`;
       document.getElementById('codePctBar').style.width = `${{Math.min(100, codePct).toFixed(1)}}%`;
       document.getElementById('removedPctBar').style.width = `${{Math.min(100, removedPct).toFixed(1)}}%`;
-      document.getElementById('metricCodeNote').textContent = selected.length ? 'Adjusted by checked directory rows.' : 'Non-comment, non-blank C-family lines.';
+      document.getElementById('metricCodeNote').textContent = selected.length ? 'Adjusted by checked tree rows.' : 'Non-comment, non-blank C-family lines.';
     }}
     function updateTotals() {{
       const selected = selectedRows();
@@ -505,49 +619,75 @@ def write_html(payload: dict[str, object]) -> None:
           }};
       updateMetricDisplay(adjusted, selected);
       if (!selected.length) {{
-        modelSummary.textContent = includeMode ? 'Include mode: check directory rows to build an included LOC total.' : 'No directories checked. Totals show the full scanned scope.';
+        modelSummary.textContent = includeMode ? 'Include mode: check directory or file rows to build an included LOC total.' : 'No directories or files checked. Totals show the full scanned scope.';
         return;
       }}
       const selectedText = selected.map(row => row.name).join(', ');
       const modeText = includeMode ? 'Including only' : 'Excluding';
-      modelSummary.textContent = `${{modeText}} ${{selected.length}} non-overlapping director${{selected.length === 1 ? 'y' : 'ies'}}: ${{selectedText}}. Adjusted code LOC: ${{numberFormat.format(Math.max(0, adjusted.code_lines))}}.`;
-    }}
-    function setCascade(sourceName, checked) {{
-      checks.forEach(check => {{
-        const name = check.dataset.dir;
-        if (name === sourceName || isChildPath(name, sourceName)) {{
-          check.checked = checked;
-        }}
-        if (!checked && isAncestorPath(name, sourceName)) {{
-          check.checked = false;
-        }}
-      }});
-      updateTotals();
+      modelSummary.textContent = `${{modeText}} ${{selected.length}} non-overlapping row${{selected.length === 1 ? '' : 's'}}: ${{selectedText}}. Adjusted code LOC: ${{numberFormat.format(Math.max(0, adjusted.code_lines))}}.`;
     }}
     function applyFilters() {{
       const query = search.value.trim().toLowerCase();
+      const wantedKind = kindFilter.value;
       const wantedLevel = level.value;
       const wantedMin = Number(minCode.value);
+      const matchingNames = new Set();
+      if (query) {{
+        TREE_DATA.forEach(row => {{
+          if (row.name.toLowerCase().includes(query)) {{
+            matchingNames.add(row.name);
+            ancestors(row.name).forEach(parent => matchingNames.add(parent));
+          }}
+        }});
+      }}
       rows.forEach(row => {{
+        const name = row.dataset.name;
+        const rowKind = row.dataset.kind;
+        const rowLevel = row.dataset.level;
         const cells = row.children;
-        const name = cells[1].textContent.toLowerCase();
-        const rowLevel = cells[2].textContent.trim();
         const codeLines = numeric(cells[5].textContent);
-        const visible = (!query || name.includes(query)) && (!wantedLevel || rowLevel === wantedLevel) && codeLines >= wantedMin;
+        const hierarchyVisible = query ? matchingNames.has(name) : rowLevel === '1' || pathOpen(name);
+        const visible = hierarchyVisible && (!wantedKind || rowKind === wantedKind) && (!wantedLevel || rowLevel === wantedLevel) && codeLines >= wantedMin;
         row.style.display = visible ? '' : 'none';
+        const toggle = row.querySelector('.tree-toggle');
+        if (toggle) {{
+          toggle.classList.toggle('empty', !hasChildren(name));
+          toggle.textContent = expanded.has(name) ? '-' : '+';
+        }}
       }});
     }}
-    checks.forEach(check => check.addEventListener('change', event => setCascade(event.target.dataset.dir, event.target.checked)));
-    [search, level, minCode].forEach(input => input.addEventListener('input', applyFilters));
+    rows.forEach(row => {{
+      const toggle = row.querySelector('.tree-toggle');
+      const treeName = row.querySelector('.tree-name');
+      const toggleRow = () => {{
+        const name = row.dataset.name;
+        if (!hasChildren(name)) return;
+        if (expanded.has(name)) expanded.delete(name); else expanded.add(name);
+        applyFilters();
+      }};
+      if (toggle) toggle.addEventListener('click', event => {{ event.stopPropagation(); toggleRow(); }});
+      if (treeName) treeName.addEventListener('click', toggleRow);
+    }});
+    checks.forEach(check => check.addEventListener('change', event => setCheckedCascade(event.target.dataset.name, event.target.checked)));
+    [search, kindFilter, level, minCode].forEach(input => input.addEventListener('input', applyFilters));
     modelMode.addEventListener('change', updateTotals);
     document.getElementById('clearChecked').addEventListener('click', () => {{
-      checks.forEach(check => {{ check.checked = false; }});
+      checks.forEach(check => {{ check.checked = false; check.indeterminate = false; }});
       updateTotals();
+    }});
+    document.getElementById('expandAll').addEventListener('click', () => {{
+      rows.filter(row => row.style.display !== 'none').forEach(row => {{
+        if (hasChildren(row.dataset.name)) expanded.add(row.dataset.name);
+      }});
+      applyFilters();
+    }});
+    document.getElementById('collapseAll').addEventListener('click', () => {{
+      expanded.clear();
+      applyFilters();
     }});
     document.getElementById('checkVisible').addEventListener('click', () => {{
       rows.filter(row => row.style.display !== 'none').forEach(row => {{
-        const check = row.querySelector('.dir-check');
-        if (check) setCascade(check.dataset.dir, true);
+        setCheckedCascade(row.dataset.name, true);
       }});
       updateTotals();
     }});
@@ -561,8 +701,8 @@ def write_html(payload: dict[str, object]) -> None:
 
 
 def main() -> None:
-    total, by_extension, by_directory, by_exclusion = build_data()
-    payload = make_payload(total, by_extension, by_directory, by_exclusion)
+    total, by_extension, by_directory, by_exclusion, by_file = build_data()
+    payload = make_payload(total, by_extension, by_directory, by_exclusion, by_file)
     write_data_files(payload)
     write_html(payload)
     print(f"Generated {OUT_DIR / 'index.html'}")
