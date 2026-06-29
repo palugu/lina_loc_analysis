@@ -26,7 +26,73 @@ EXCLUDED_NAMES = {
   "unittest",
 }
 EXCLUDED_PREFIXES = ("bazel-", "obj-")
+EXCLUDED_PATHS = {
+  # existing audited subtrees
+  "Xpix/cloud_cli_proxy",
+  "Xpix/data-plane",
+  "Xpix/devsanity",
+  "Xpix/test_script",
+  # Tier A: vendored SDKs / drivers (Xpix/unicorn/contrib intentionally kept)
+  "Xpix/bcm",
+  "Xpix/octeon-sdk",
+  "Xpix/linux",
+  "Xpix/qdma_drv",
+  "Xpix/vitesse_drv",
+  # Tier B: vendored crypto / SNMP (folder-level NetSNMP replaces stale net-snmp-5.7.2)
+  "Xpix/libssl_33",
+  "Xpix/libssl_30",
+  "Xpix/libssl_111",
+  "Xpix/libssl_111_sp",
+  "ccs/libssl",
+  "Xpix/snmp/NetSNMP",
+  "Xpix/snmp/SR_old",
+  # Tier C: legacy non-Bazel first-party modules
+  "ap",
+  "inspection",
+  "pylib",
+}
 MAX_DIRECTORY_LEVEL = 4
+
+EXCLUSION_REASONS = {
+  # tests
+  "unittest": "Unit test code",
+  "unit-test": "Unit test code",
+  "unit-tests": "Unit test code",
+  "unit_test": "Unit test code",
+  # build / meta
+  "bazel-*": "Bazel build output",
+  "obj-*": "Build output",
+  ".git": "VCS metadata",
+  "loc_analysis": "LOC tooling (this report)",
+  "flashpoint_analysis": "Analysis tooling",
+  # existing audited subtrees
+  "Xpix/cloud_cli_proxy": "Audited subtree exclusion",
+  "Xpix/data-plane": "Audited subtree exclusion",
+  "Xpix/devsanity": "Dev sanity scripts",
+  "Xpix/test_script": "Test scripts",
+  # Tier A: vendored SDKs / drivers
+  "Xpix/bcm": "Third-party SDK (Broadcom)",
+  "Xpix/octeon-sdk": "Third-party SDK (Marvell/Cavium OCTEON)",
+  "Xpix/linux": "Third-party (Linux workspace)",
+  "Xpix/qdma_drv": "Third-party driver (Xilinx QDMA)",
+  "Xpix/vitesse_drv": "Third-party driver (Vitesse/Microsemi PHY)",
+  # Tier B: vendored crypto / SNMP
+  "Xpix/libssl_33": "Third-party crypto (OpenSSL fork)",
+  "Xpix/libssl_30": "Third-party crypto (OpenSSL fork)",
+  "Xpix/libssl_111": "Third-party crypto (OpenSSL fork)",
+  "Xpix/libssl_111_sp": "Third-party crypto (OpenSSL fork)",
+  "ccs/libssl": "Third-party crypto (CiscoSSL)",
+  "Xpix/snmp/NetSNMP": "Third-party (Net-SNMP)",
+  "Xpix/snmp/SR_old": "Third-party (SNMP Research, legacy)",
+  # Tier C: legacy non-Bazel first-party modules
+  "ap": "Legacy non-Bazel module (CMake)",
+  "inspection": "Legacy non-Bazel module (CMake)",
+  "pylib": "Legacy non-Bazel module (CMake)",
+}
+
+
+def exclusion_reason(rule: str) -> str:
+  return EXCLUSION_REASONS.get(rule, "Excluded")
 
 
 @dataclass
@@ -54,7 +120,12 @@ def should_skip(path: Path) -> bool:
 
 
 def exclusion_rule(path: Path) -> str | None:
-  for part in path.relative_to(ROOT).parts:
+  relative = path.relative_to(ROOT)
+  relative_posix = relative.as_posix()
+  for excluded_path in EXCLUDED_PATHS:
+    if relative_posix == excluded_path or relative_posix.startswith(f"{excluded_path}/"):
+      return excluded_path
+  for part in relative.parts:
     if part in EXCLUDED_NAMES:
       return part
     for prefix in EXCLUDED_PREFIXES:
@@ -211,7 +282,10 @@ def make_payload(total: LocStats, by_extension: dict[str, LocStats], by_director
     ] + file_rows
     tree_rows.sort(key=lambda row: (str(row["name"]).lower(), 1 if row["kind"] == "file" else 0, str(row["name"])))
 
-    exclusion_rows = [row_dict(name, stats) for name, stats in by_exclusion.items()]
+    exclusion_rows = [
+        row_dict(name, stats) | {"reason": exclusion_reason(name)}
+        for name, stats in by_exclusion.items()
+    ]
     exclusion_rows.sort(key=lambda row: (-int(row["code_lines"]), str(row["name"])))
     excluded_total = LocStats()
     for stats in by_exclusion.values():
@@ -223,6 +297,7 @@ def make_payload(total: LocStats, by_extension: dict[str, LocStats], by_director
         "included_extensions": sorted(INCLUDED_EXTENSIONS),
         "excluded_names": sorted(EXCLUDED_NAMES),
         "excluded_prefixes": list(EXCLUDED_PREFIXES),
+        "excluded_paths": sorted(EXCLUDED_PATHS),
         "method": "Raw physical lines plus block-comment-aware code lines excluding blank lines, // comments, and /* */ comments.",
         "totals": asdict(total) | {
             "removed_lines": total.removed_lines,
@@ -264,10 +339,10 @@ def write_data_files(payload: dict[str, object]) -> None:
     write_csv(DATA_DIR / "loc_by_directory_levels_1_4.csv", directory_level_rows, ["name", "level", "files", "physical_lines", "code_lines", "removed_lines", "code_percent"])
     write_csv(DATA_DIR / "loc_by_file.csv", file_rows, ["name", "kind", "parent", "level", "files", "physical_lines", "code_lines", "removed_lines", "code_percent"])
     write_csv(DATA_DIR / "loc_tree.csv", tree_rows, ["name", "kind", "parent", "level", "files", "physical_lines", "code_lines", "removed_lines", "code_percent"])
-    write_csv(DATA_DIR / "loc_exclusions.csv", exclusion_rows, ["name", "files", "physical_lines", "code_lines", "removed_lines", "code_percent"])
+    write_csv(DATA_DIR / "loc_exclusions.csv", exclusion_rows, ["name", "reason", "files", "physical_lines", "code_lines", "removed_lines", "code_percent"])
 
 
-def html_rows(rows: list[dict[str, object]], include_level: bool = False) -> str:
+def html_rows(rows: list[dict[str, object]], include_level: bool = False, include_reason: bool = False) -> str:
     output = []
     for row in rows:
         name = escape(str(row["name"]))
@@ -277,10 +352,12 @@ def html_rows(rows: list[dict[str, object]], include_level: bool = False) -> str
         else:
             select_cell = ""
             level_cell = ""
+        reason_cell = f'<td>{escape(str(row.get("reason", "")))}</td>' if include_reason else ""
         output.append(
             "<tr>"
             f"{select_cell}"
             f"<td>{name}</td>"
+            f"{reason_cell}"
             f"{level_cell}"
             f"<td class=\"num\">{fmt(int(row['files']))}</td>"
             f"<td class=\"num\">{fmt(int(row['physical_lines']))}</td>"
@@ -332,6 +409,18 @@ def write_html(payload: dict[str, object]) -> None:
     cpp_family = total_code - c_only
     code_percent = float(totals["code_percent"])
     removed_percent = 100.0 - code_percent
+    excluded_paths_text = ", ".join(escape(path) for path in summary["excluded_paths"])
+    exclusion_total_row = (
+        "<tr class=\"total-row\">"
+        "<td><strong>Total (all exclusions)</strong></td>"
+        "<td></td>"
+        f"<td class=\"num\"><strong>{fmt(int(excluded_totals['files']))}</strong></td>"
+        f"<td class=\"num\"><strong>{fmt(int(excluded_totals['physical_lines']))}</strong></td>"
+        f"<td class=\"num\"><strong>{fmt(int(excluded_totals['code_lines']))}</strong></td>"
+        f"<td class=\"num\"><strong>{fmt(int(excluded_totals['removed_lines']))}</strong></td>"
+        f"<td class=\"num\"><strong>{pct(float(excluded_totals['code_percent']))}</strong></td>"
+        "</tr>"
+    )
 
     page = f"""<!doctype html>
 <html lang=\"en\">
@@ -380,6 +469,8 @@ def write_html(payload: dict[str, object]) -> None:
     th, td {{ padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }}
     tbody tr:nth-child(even) td {{ background: #fbfdff; }}
     tbody tr:last-child td {{ border-bottom: 0; }}
+    tfoot td {{ background: #f7fbff; border-top: 2px solid var(--navy); color: var(--navy); }}
+    tr.total-row td {{ font-variant-numeric: tabular-nums; }}
     td.num, th.num {{ text-align: right; font-variant-numeric: tabular-nums; }}
     .select-cell {{ width: 44px; text-align: center; }}
     .tree-check {{ width: 16px; height: 16px; cursor: pointer; }}
@@ -417,7 +508,7 @@ def write_html(payload: dict[str, object]) -> None:
             <div class=\"bar-row\"><div class=\"bar-label\"><span>C-only code lines (.c + .h)</span><span>{fmt(c_only)}</span></div><div class=\"bar code\"><i style=\"width: {c_only * 100.0 / total_code:.1f}%\"></i></div></div>
             <div class=\"bar-row\"><div class=\"bar-label\"><span>C++-family code lines</span><span>{fmt(cpp_family)}</span></div><div class=\"bar\"><i style=\"width: {cpp_family * 100.0 / total_code:.1f}%\"></i></div></div>
           </div>
-          <div class=\"callout\">Directory rows are cumulative. File rows are selectable leaves. Adjusted totals count parent/child overlaps once.</div>
+          <div class=\"callout\">Primary scope is first-party C-family source. Vendored third-party SDKs/crypto, legacy non-Bazel modules, and test trees are moved to Exclusion Data ({fmt(int(excluded_totals['code_lines']))} excluded code LOC).</div>
         </div>
       </section>
 
@@ -460,6 +551,7 @@ def write_html(payload: dict[str, object]) -> None:
       <section>
         <h2>Directory Rollup Explorer</h2>
         <div class=\"section-body\">
+          <div class=\"callout\">Directory rows are cumulative. File rows are selectable leaves. Adjusted totals count parent/child overlaps once.</div>
           <div class=\"filters\">
             <input id=\"dirSearch\" type=\"search\" placeholder=\"Filter path, for example Xpix/pix/cmd or nat.c\">
             <select id=\"kindFilter\"><option value=\"\">Directories and files</option><option value=\"dir\">Directories only</option><option value=\"file\">Files only</option></select>
@@ -479,7 +571,7 @@ def write_html(payload: dict[str, object]) -> None:
       <section>
         <h2>Scope And Method</h2>
         <div class=\"section-body method\">
-          <p class=\"note\">Scope includes C-family regular files under {escape(str(summary['root']))}. Excluded paths: .git, bazel-* and obj-* output directories, unit-test/unit_test/unittest trees, flashpoint_analysis, and loc_analysis. Symlinked source files are excluded to match find -type f behavior.</p>
+          <p class=\"note\">Scope includes C-family regular files under {escape(str(summary['root']))}. General exclusions: .git, bazel-* and obj-* output directories, unit-test/unit_test/unittest trees, flashpoint_analysis, and loc_analysis. Audited path exclusions: {excluded_paths_text}. Symlinked source files are excluded to match find -type f behavior.</p>
           <p class=\"note\">The code-line counter removes blank lines, // comments, and C-style /* ... */ block comments before counting lines with remaining non-whitespace content. It is an engineering LOC estimate, not a compiler AST metric.</p>
           <code>python3 loc_analysis/generate_loc_report.py</code>
         </div>
@@ -497,8 +589,9 @@ def write_html(payload: dict[str, object]) -> None:
           </div>
         </div>
         <table>
-          <thead><tr><th>Exclusion Rule</th><th class=\"num\">Files</th><th class=\"num\">Physical Lines</th><th class=\"num\">Code Lines</th><th class=\"num\">Removed Comments / Blank</th><th class=\"num\">Code %</th></tr></thead>
-          <tbody>{html_rows(exclusion_rows)}</tbody>
+          <thead><tr><th>Exclusion Rule</th><th>Reason</th><th class=\"num\">Files</th><th class=\"num\">Physical Lines</th><th class=\"num\">Code Lines</th><th class=\"num\">Removed Comments / Blank</th><th class=\"num\">Code %</th></tr></thead>
+          <tbody>{html_rows(exclusion_rows, include_reason=True)}</tbody>
+          <tfoot>{exclusion_total_row}</tfoot>
         </table>
       </section>
     </div>

@@ -1,102 +1,12 @@
 [
   {
     "name": "Xpix",
-    "files": 34354,
-    "physical_lines": 16626253,
-    "code_lines": 11753385,
-    "removed_lines": 4872868,
-    "code_percent": 70.69,
+    "files": 14426,
+    "physical_lines": 5869151,
+    "code_lines": 4066277,
+    "removed_lines": 1802874,
+    "code_percent": 69.28,
     "level": 1
-  },
-  {
-    "name": "Xpix/bcm",
-    "files": 2472,
-    "physical_lines": 3564123,
-    "code_lines": 2649506,
-    "removed_lines": 914617,
-    "code_percent": 74.34,
-    "level": 2
-  },
-  {
-    "name": "Xpix/bcm/bcmsdk",
-    "files": 2444,
-    "physical_lines": 3530935,
-    "code_lines": 2622973,
-    "removed_lines": 907962,
-    "code_percent": 74.29,
-    "level": 3
-  },
-  {
-    "name": "Xpix/bcm/bcmsdk/bcmsdk-5.6.7",
-    "files": 2444,
-    "physical_lines": 3530935,
-    "code_lines": 2622973,
-    "removed_lines": 907962,
-    "code_percent": 74.29,
-    "level": 4
-  },
-  {
-    "name": "Xpix/octeon-sdk",
-    "files": 3345,
-    "physical_lines": 1901273,
-    "code_lines": 1352229,
-    "removed_lines": 549044,
-    "code_percent": 71.12,
-    "level": 2
-  },
-  {
-    "name": "Xpix/octeon-sdk/OCTEON-SDK",
-    "files": 2709,
-    "physical_lines": 1543761,
-    "code_lines": 1123705,
-    "removed_lines": 420056,
-    "code_percent": 72.79,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33",
-    "files": 5671,
-    "physical_lines": 1242125,
-    "code_lines": 859851,
-    "removed_lines": 382274,
-    "code_percent": 69.22,
-    "level": 2
-  },
-  {
-    "name": "Xpix/linux",
-    "files": 1820,
-    "physical_lines": 1096780,
-    "code_lines": 815640,
-    "removed_lines": 281140,
-    "code_percent": 74.37,
-    "level": 2
-  },
-  {
-    "name": "Xpix/linux/workspace",
-    "files": 1811,
-    "physical_lines": 1089797,
-    "code_lines": 810566,
-    "removed_lines": 279231,
-    "code_percent": 74.38,
-    "level": 3
-  },
-  {
-    "name": "Xpix/linux/workspace/asac",
-    "files": 1811,
-    "physical_lines": 1089797,
-    "code_lines": 810566,
-    "removed_lines": 279231,
-    "code_percent": 74.38,
-    "level": 4
-  },
-  {
-    "name": "Xpix/snmp",
-    "files": 2330,
-    "physical_lines": 990388,
-    "code_lines": 679051,
-    "removed_lines": 311337,
-    "code_percent": 68.56,
-    "level": 2
   },
   {
     "name": "Xpix/unicorn",
@@ -126,15 +36,6 @@
     "level": 1
   },
   {
-    "name": "Xpix/octeon-sdk/OCTEON-SDK/executive",
-    "files": 359,
-    "physical_lines": 738875,
-    "code_lines": 581584,
-    "removed_lines": 157291,
-    "code_percent": 78.71,
-    "level": 4
-  },
-  {
     "name": "data-plane",
     "files": 1285,
     "physical_lines": 808309,
@@ -153,15 +54,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/octeon-sdk/OCTEON-SDK/bootloader",
-    "files": 2177,
-    "physical_lines": 733245,
-    "code_lines": 495986,
-    "removed_lines": 237259,
-    "code_percent": 67.64,
-    "level": 4
-  },
-  {
     "name": "data-plane/np",
     "files": 1076,
     "physical_lines": 683135,
@@ -169,15 +61,6 @@
     "removed_lines": 217303,
     "code_percent": 68.19,
     "level": 2
-  },
-  {
-    "name": "Xpix/snmp/NetSNMP",
-    "files": 1713,
-    "physical_lines": 653472,
-    "code_lines": 442877,
-    "removed_lines": 210595,
-    "code_percent": 67.77,
-    "level": 3
   },
   {
     "name": "Xpix/unicorn/contrib",
@@ -198,51 +81,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_30",
-    "files": 1676,
-    "physical_lines": 539646,
-    "code_lines": 399516,
-    "removed_lines": 140130,
-    "code_percent": 74.03,
-    "level": 2
-  },
-  {
-    "name": "Xpix/libssl_33/ciscossl_oqs",
-    "files": 3802,
-    "physical_lines": 587636,
-    "code_lines": 375781,
-    "removed_lines": 211855,
-    "code_percent": 63.95,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/ciscossl_oqs/src",
-    "files": 3760,
-    "physical_lines": 576034,
-    "code_lines": 366354,
-    "removed_lines": 209680,
-    "code_percent": 63.6,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp",
-    "files": 1213,
-    "physical_lines": 457162,
-    "code_lines": 342030,
-    "removed_lines": 115132,
-    "code_percent": 74.82,
-    "level": 2
-  },
-  {
-    "name": "Xpix/libssl_111",
-    "files": 1248,
-    "physical_lines": 434771,
-    "code_lines": 323341,
-    "removed_lines": 111430,
-    "code_percent": 74.37,
-    "level": 2
-  },
-  {
     "name": "Xpix/pix",
     "files": 1138,
     "physical_lines": 381096,
@@ -261,87 +99,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_33/crypto",
-    "files": 918,
-    "physical_lines": 335303,
-    "code_lines": 259297,
-    "removed_lines": 76006,
-    "code_percent": 77.33,
-    "level": 3
-  },
-  {
-    "name": "Xpix/snmp/NetSNMP/net-snmp-5.8",
-    "files": 931,
-    "physical_lines": 362066,
-    "code_lines": 245852,
-    "removed_lines": 116214,
-    "code_percent": 67.9,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto",
-    "files": 814,
-    "physical_lines": 296834,
-    "code_lines": 228459,
-    "removed_lines": 68375,
-    "code_percent": 76.97,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/crypto",
-    "files": 886,
-    "physical_lines": 299483,
-    "code_lines": 227721,
-    "removed_lines": 71762,
-    "code_percent": 76.04,
-    "level": 3
-  },
-  {
-    "name": "ap",
-    "files": 151,
-    "physical_lines": 232887,
-    "code_lines": 208877,
-    "removed_lines": 24010,
-    "code_percent": 89.69,
-    "level": 1
-  },
-  {
-    "name": "ap/sas",
-    "files": 151,
-    "physical_lines": 232887,
-    "code_lines": 208877,
-    "removed_lines": 24010,
-    "code_percent": 89.69,
-    "level": 2
-  },
-  {
-    "name": "Xpix/libssl_111/crypto",
-    "files": 808,
-    "physical_lines": 263368,
-    "code_lines": 201806,
-    "removed_lines": 61562,
-    "code_percent": 76.63,
-    "level": 3
-  },
-  {
-    "name": "Xpix/snmp/NetSNMP/net-snmp-5.7.2",
-    "files": 782,
-    "physical_lines": 291406,
-    "code_lines": 197025,
-    "removed_lines": 94381,
-    "code_percent": 67.61,
-    "level": 4
-  },
-  {
-    "name": "Xpix/octeon-sdk/OCTEON-TurboNIC",
-    "files": 472,
-    "physical_lines": 285769,
-    "code_lines": 188143,
-    "removed_lines": 97626,
-    "code_percent": 65.84,
-    "level": 3
-  },
-  {
     "name": "Xpix/inspect",
     "files": 583,
     "physical_lines": 262392,
@@ -349,51 +106,6 @@
     "removed_lines": 75679,
     "code_percent": 71.16,
     "level": 2
-  },
-  {
-    "name": "Xpix/octeon-sdk/OCTEON-TurboNIC/oct-crypto",
-    "files": 465,
-    "physical_lines": 283831,
-    "code_lines": 186703,
-    "removed_lines": 97128,
-    "code_percent": 65.78,
-    "level": 4
-  },
-  {
-    "name": "Xpix/snmp/SR_old",
-    "files": 499,
-    "physical_lines": 269463,
-    "code_lines": 185155,
-    "removed_lines": 84308,
-    "code_percent": 68.71,
-    "level": 3
-  },
-  {
-    "name": "Xpix/qdma_drv",
-    "files": 58,
-    "physical_lines": 224693,
-    "code_lines": 180674,
-    "removed_lines": 44019,
-    "code_percent": 80.41,
-    "level": 2
-  },
-  {
-    "name": "Xpix/snmp/SR_old/snmpd",
-    "files": 382,
-    "physical_lines": 239913,
-    "code_lines": 168059,
-    "removed_lines": 71854,
-    "code_percent": 70.05,
-    "level": 4
-  },
-  {
-    "name": "Xpix/qdma_drv/kcfpga_access",
-    "files": 20,
-    "physical_lines": 183199,
-    "code_lines": 151221,
-    "removed_lines": 31978,
-    "code_percent": 82.54,
-    "level": 3
   },
   {
     "name": "Xpix/unicorn/contrib/re2c-0.10.6",
@@ -412,33 +124,6 @@
     "removed_lines": 69117,
     "code_percent": 66.49,
     "level": 2
-  },
-  {
-    "name": "ap/sas/sas",
-    "files": 108,
-    "physical_lines": 155264,
-    "code_lines": 135318,
-    "removed_lines": 19946,
-    "code_percent": 87.15,
-    "level": 3
-  },
-  {
-    "name": "Xpix/vitesse_drv",
-    "files": 207,
-    "physical_lines": 370291,
-    "code_lines": 133754,
-    "removed_lines": 236537,
-    "code_percent": 36.12,
-    "level": 2
-  },
-  {
-    "name": "Xpix/vitesse_drv/vtss_api_4_64m",
-    "files": 206,
-    "physical_lines": 370217,
-    "code_lines": 133706,
-    "removed_lines": 236511,
-    "code_percent": 36.12,
-    "level": 3
   },
   {
     "name": "ios_comp/routing/bgp",
@@ -466,15 +151,6 @@
     "removed_lines": 51960,
     "code_percent": 71.15,
     "level": 3
-  },
-  {
-    "name": "Xpix/vitesse_drv/vtss_api_4_64m/base",
-    "files": 161,
-    "physical_lines": 335805,
-    "code_lines": 121549,
-    "removed_lines": 214256,
-    "code_percent": 36.2,
-    "level": 4
   },
   {
     "name": "Xpix/boot",
@@ -630,15 +306,6 @@
     "level": 4
   },
   {
-    "name": "ccs",
-    "files": 628,
-    "physical_lines": 102887,
-    "code_lines": 74800,
-    "removed_lines": 28087,
-    "code_percent": 72.7,
-    "level": 1
-  },
-  {
     "name": "Xpix/multicast",
     "files": 341,
     "physical_lines": 116155,
@@ -648,33 +315,6 @@
     "level": 2
   },
   {
-    "name": "ap/sas/third_party",
-    "files": 43,
-    "physical_lines": 77623,
-    "code_lines": 73559,
-    "removed_lines": 4064,
-    "code_percent": 94.76,
-    "level": 3
-  },
-  {
-    "name": "ap/sas/sas/third_party",
-    "files": 43,
-    "physical_lines": 77623,
-    "code_lines": 73559,
-    "removed_lines": 4064,
-    "code_percent": 94.76,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/ssl",
-    "files": 106,
-    "physical_lines": 102105,
-    "code_lines": 72302,
-    "removed_lines": 29803,
-    "code_percent": 70.81,
-    "level": 3
-  },
-  {
     "name": "infrastructure/regex",
     "files": 27,
     "physical_lines": 72541,
@@ -682,15 +322,6 @@
     "removed_lines": 2380,
     "code_percent": 96.72,
     "level": 2
-  },
-  {
-    "name": "ap/sas/third_party/ips_re",
-    "files": 25,
-    "physical_lines": 72034,
-    "code_lines": 69789,
-    "removed_lines": 2245,
-    "code_percent": 96.88,
-    "level": 4
   },
   {
     "name": "infrastructure/regex/include",
@@ -709,6 +340,15 @@
     "removed_lines": 30440,
     "code_percent": 68.51,
     "level": 2
+  },
+  {
+    "name": "ccs",
+    "files": 604,
+    "physical_lines": 90174,
+    "code_lines": 65359,
+    "removed_lines": 24815,
+    "code_percent": 72.48,
+    "level": 1
   },
   {
     "name": "ios_comp/routing/isis/isiscore",
@@ -756,15 +396,6 @@
     "level": 2
   },
   {
-    "name": "ap/sas/sas/metascan",
-    "files": 54,
-    "physical_lines": 74221,
-    "code_lines": 59500,
-    "removed_lines": 14721,
-    "code_percent": 80.17,
-    "level": 4
-  },
-  {
     "name": "infrastructure/lina/linux",
     "files": 109,
     "physical_lines": 78753,
@@ -772,15 +403,6 @@
     "removed_lines": 21545,
     "code_percent": 72.64,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/ec",
-    "files": 62,
-    "physical_lines": 67258,
-    "code_lines": 56789,
-    "removed_lines": 10469,
-    "code_percent": 84.43,
-    "level": 4
   },
   {
     "name": "Xpix/fover",
@@ -801,21 +423,21 @@
     "level": 2
   },
   {
+    "name": "Xpix/snmp",
+    "files": 118,
+    "physical_lines": 67453,
+    "code_lines": 51019,
+    "removed_lines": 16434,
+    "code_percent": 75.64,
+    "level": 2
+  },
+  {
     "name": "infrastructure/de/tests",
     "files": 36,
     "physical_lines": 241384,
     "code_lines": 50607,
     "removed_lines": 190777,
     "code_percent": 20.97,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/providers",
-    "files": 272,
-    "physical_lines": 65079,
-    "code_lines": 48232,
-    "removed_lines": 16847,
-    "code_percent": 74.11,
     "level": 3
   },
   {
@@ -855,33 +477,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_111_sp/ssl",
-    "files": 51,
-    "physical_lines": 61313,
-    "code_lines": 45657,
-    "removed_lines": 15656,
-    "code_percent": 74.47,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_111/ssl",
-    "files": 51,
-    "physical_lines": 61065,
-    "code_lines": 45456,
-    "removed_lines": 15609,
-    "code_percent": 74.44,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/ssl",
-    "files": 55,
-    "physical_lines": 61150,
-    "code_lines": 45221,
-    "removed_lines": 15929,
-    "code_percent": 73.95,
-    "level": 3
-  },
-  {
     "name": "ios_comp/routing/iprouting_cmn/src",
     "files": 118,
     "physical_lines": 66919,
@@ -900,39 +495,12 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_33/include",
-    "files": 324,
-    "physical_lines": 66520,
-    "code_lines": 42678,
-    "removed_lines": 23842,
-    "code_percent": 64.16,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/providers/implementations",
-    "files": 221,
-    "physical_lines": 56576,
-    "code_lines": 42498,
-    "removed_lines": 14078,
-    "code_percent": 75.12,
-    "level": 4
-  },
-  {
     "name": "Xpix/libacvp/src",
     "files": 38,
     "physical_lines": 52571,
     "code_lines": 42356,
     "removed_lines": 10215,
     "code_percent": 80.57,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/providers",
-    "files": 253,
-    "physical_lines": 57098,
-    "code_lines": 42040,
-    "removed_lines": 15058,
-    "code_percent": 73.63,
     "level": 3
   },
   {
@@ -952,24 +520,6 @@
     "removed_lines": 16807,
     "code_percent": 70.67,
     "level": 2
-  },
-  {
-    "name": "Xpix/octeon-sdk/CNNIC-SDK-SRC",
-    "files": 164,
-    "physical_lines": 71743,
-    "code_lines": 40381,
-    "removed_lines": 31362,
-    "code_percent": 56.29,
-    "level": 3
-  },
-  {
-    "name": "Xpix/octeon-sdk/CNNIC-SDK-SRC/modules",
-    "files": 164,
-    "physical_lines": 71743,
-    "code_lines": 40381,
-    "removed_lines": 31362,
-    "code_percent": 56.29,
-    "level": 4
   },
   {
     "name": "infrastructure/ims/src/binaries",
@@ -1008,24 +558,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_111_sp/crypto/evp",
-    "files": 76,
-    "physical_lines": 50939,
-    "code_lines": 39574,
-    "removed_lines": 11365,
-    "code_percent": 77.69,
-    "level": 4
-  },
-  {
-    "name": "Xpix/qdma_drv/kcfpga_access/kc2",
-    "files": 4,
-    "physical_lines": 47975,
-    "code_lines": 39560,
-    "removed_lines": 8415,
-    "code_percent": 82.46,
-    "level": 4
-  },
-  {
     "name": "Xpix/license",
     "files": 119,
     "physical_lines": 59224,
@@ -1033,15 +565,6 @@
     "removed_lines": 20358,
     "code_percent": 65.63,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/ec",
-    "files": 59,
-    "physical_lines": 47831,
-    "code_lines": 38339,
-    "removed_lines": 9492,
-    "code_percent": 80.16,
-    "level": 4
   },
   {
     "name": "service/onefw",
@@ -1053,33 +576,6 @@
     "level": 2
   },
   {
-    "name": "inspection",
-    "files": 201,
-    "physical_lines": 52943,
-    "code_lines": 38051,
-    "removed_lines": 14892,
-    "code_percent": 71.87,
-    "level": 1
-  },
-  {
-    "name": "Xpix/qdma_drv/kcfpga_access/kc50",
-    "files": 4,
-    "physical_lines": 45802,
-    "code_lines": 37879,
-    "removed_lines": 7923,
-    "code_percent": 82.7,
-    "level": 4
-  },
-  {
-    "name": "Xpix/qdma_drv/kcfpga_access/kc25",
-    "files": 4,
-    "physical_lines": 45589,
-    "code_lines": 37705,
-    "removed_lines": 7884,
-    "code_percent": 82.71,
-    "level": 4
-  },
-  {
     "name": "Xpix/ci",
     "files": 159,
     "physical_lines": 51094,
@@ -1089,69 +585,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_111/fom",
-    "files": 165,
-    "physical_lines": 52479,
-    "code_lines": 36793,
-    "removed_lines": 15686,
-    "code_percent": 70.11,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/fom",
-    "files": 165,
-    "physical_lines": 52479,
-    "code_lines": 36793,
-    "removed_lines": 15686,
-    "code_percent": 70.11,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/fom",
-    "files": 165,
-    "physical_lines": 52479,
-    "code_lines": 36793,
-    "removed_lines": 15686,
-    "code_percent": 70.11,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_111/fom/target",
-    "files": 165,
-    "physical_lines": 52479,
-    "code_lines": 36793,
-    "removed_lines": 15686,
-    "code_percent": 70.11,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/fom/target",
-    "files": 165,
-    "physical_lines": 52479,
-    "code_lines": 36793,
-    "removed_lines": 15686,
-    "code_percent": 70.11,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/fom/target",
-    "files": 165,
-    "physical_lines": 52479,
-    "code_lines": 36793,
-    "removed_lines": 15686,
-    "code_percent": 70.11,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/providers/implementations",
-    "files": 203,
-    "physical_lines": 49098,
-    "code_lines": 36687,
-    "removed_lines": 12411,
-    "code_percent": 74.72,
-    "level": 4
-  },
-  {
     "name": "Xpix/inspect/gtp",
     "files": 74,
     "physical_lines": 54456,
@@ -1159,42 +592,6 @@
     "removed_lines": 18188,
     "code_percent": 66.6,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/include",
-    "files": 257,
-    "physical_lines": 52141,
-    "code_lines": 36016,
-    "removed_lines": 16125,
-    "code_percent": 69.07,
-    "level": 3
-  },
-  {
-    "name": "Xpix/qdma_drv/kcfpga_access/kc400",
-    "files": 4,
-    "physical_lines": 43601,
-    "code_lines": 35966,
-    "removed_lines": 7635,
-    "code_percent": 82.49,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/ec",
-    "files": 48,
-    "physical_lines": 44252,
-    "code_lines": 35851,
-    "removed_lines": 8401,
-    "code_percent": 81.02,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/ec",
-    "files": 48,
-    "physical_lines": 44252,
-    "code_lines": 35851,
-    "removed_lines": 8401,
-    "code_percent": 81.02,
-    "level": 4
   },
   {
     "name": "robin-root",
@@ -1296,30 +693,12 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_33/include/openssl",
-    "files": 140,
-    "physical_lines": 43372,
-    "code_lines": 31266,
-    "removed_lines": 12106,
-    "code_percent": 72.09,
-    "level": 4
-  },
-  {
     "name": "data-plane/np/soft-np/cluster",
     "files": 77,
     "physical_lines": 44284,
     "code_lines": 30682,
     "removed_lines": 13602,
     "code_percent": 69.28,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/include/openssl",
-    "files": 136,
-    "physical_lines": 41873,
-    "code_lines": 29982,
-    "removed_lines": 11891,
-    "code_percent": 71.6,
     "level": 4
   },
   {
@@ -1330,24 +709,6 @@
     "removed_lines": 14293,
     "code_percent": 67.66,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/evp",
-    "files": 93,
-    "physical_lines": 38839,
-    "code_lines": 29761,
-    "removed_lines": 9078,
-    "code_percent": 76.63,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/evp",
-    "files": 93,
-    "physical_lines": 38372,
-    "code_lines": 29368,
-    "removed_lines": 9004,
-    "code_percent": 76.53,
-    "level": 4
   },
   {
     "name": "infrastructure/infra",
@@ -1377,24 +738,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_111_sp/fom",
-    "files": 123,
-    "physical_lines": 40151,
-    "code_lines": 27923,
-    "removed_lines": 12228,
-    "code_percent": 69.54,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_111_sp/fom/target",
-    "files": 123,
-    "physical_lines": 40151,
-    "code_lines": 27923,
-    "removed_lines": 12228,
-    "code_percent": 69.54,
-    "level": 4
-  },
-  {
     "name": "ios_comp/routing/clns",
     "files": 90,
     "physical_lines": 45239,
@@ -1411,15 +754,6 @@
     "removed_lines": 174164,
     "code_percent": 13.43,
     "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/include",
-    "files": 157,
-    "physical_lines": 40096,
-    "code_lines": 26944,
-    "removed_lines": 13152,
-    "code_percent": 67.2,
-    "level": 3
   },
   {
     "name": "Xpix/portmanager",
@@ -1449,30 +783,12 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_111/include",
-    "files": 156,
-    "physical_lines": 39016,
-    "code_lines": 26183,
-    "removed_lines": 12833,
-    "code_percent": 67.11,
-    "level": 3
-  },
-  {
     "name": "data-plane/np/soft-np/sp",
     "files": 21,
     "physical_lines": 37639,
     "code_lines": 25580,
     "removed_lines": 12059,
     "code_percent": 67.96,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/include/openssl",
-    "files": 108,
-    "physical_lines": 35807,
-    "code_lines": 24549,
-    "removed_lines": 11258,
-    "code_percent": 68.56,
     "level": 4
   },
   {
@@ -1519,15 +835,6 @@
     "removed_lines": 11216,
     "code_percent": 68.12,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_111/include/openssl",
-    "files": 107,
-    "physical_lines": 34727,
-    "code_lines": 23788,
-    "removed_lines": 10939,
-    "code_percent": 68.5,
-    "level": 4
   },
   {
     "name": "service/onefw/ppi/vpl30",
@@ -1773,15 +1080,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_33/crypto/x509",
-    "files": 87,
-    "physical_lines": 28537,
-    "code_lines": 21614,
-    "removed_lines": 6923,
-    "code_percent": 75.74,
-    "level": 4
-  },
-  {
     "name": "Xpix/sch",
     "files": 90,
     "physical_lines": 27949,
@@ -1798,24 +1096,6 @@
     "removed_lines": 10407,
     "code_percent": 67.15,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/x509",
-    "files": 81,
-    "physical_lines": 27640,
-    "code_lines": 21014,
-    "removed_lines": 6626,
-    "code_percent": 76.03,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/ssl/quic",
-    "files": 44,
-    "physical_lines": 32701,
-    "code_lines": 20983,
-    "removed_lines": 11718,
-    "code_percent": 64.17,
-    "level": 4
   },
   {
     "name": "infrastructure/ciscoasn1/compiler",
@@ -1908,30 +1188,12 @@
     "level": 3
   },
   {
-    "name": "inspection/monocle",
-    "files": 83,
-    "physical_lines": 25404,
-    "code_lines": 19432,
-    "removed_lines": 5972,
-    "code_percent": 76.49,
-    "level": 2
-  },
-  {
     "name": "Xpix/unicorn/cte/relaypimp",
     "files": 86,
     "physical_lines": 23168,
     "code_lines": 19389,
     "removed_lines": 3779,
     "code_percent": 83.69,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/evp",
-    "files": 72,
-    "physical_lines": 24448,
-    "code_lines": 19369,
-    "removed_lines": 5079,
-    "code_percent": 79.23,
     "level": 4
   },
   {
@@ -2043,15 +1305,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/bcm/edc",
-    "files": 25,
-    "physical_lines": 21529,
-    "code_lines": 17961,
-    "removed_lines": 3568,
-    "code_percent": 83.43,
-    "level": 3
-  },
-  {
     "name": "Xpix/vpnfo_lib",
     "files": 152,
     "physical_lines": 30545,
@@ -2104,15 +1357,6 @@
     "removed_lines": 9147,
     "code_percent": 64.77,
     "level": 4
-  },
-  {
-    "name": "Xpix/qdma_drv/qdma_access",
-    "files": 16,
-    "physical_lines": 23659,
-    "code_lines": 16678,
-    "removed_lines": 6981,
-    "code_percent": 70.49,
-    "level": 3
   },
   {
     "name": "Xpix/sse",
@@ -2205,15 +1449,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/octeon-sdk/OCTEON-SDK/diagnostic",
-    "files": 62,
-    "physical_lines": 24463,
-    "code_lines": 15281,
-    "removed_lines": 9182,
-    "code_percent": 62.47,
-    "level": 4
-  },
-  {
     "name": "Xpix/acvp",
     "files": 133,
     "physical_lines": 19264,
@@ -2221,15 +1456,6 @@
     "removed_lines": 4055,
     "code_percent": 78.95,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_33/ssl/statem",
-    "files": 10,
-    "physical_lines": 21706,
-    "code_lines": 15185,
-    "removed_lines": 6521,
-    "code_percent": 69.96,
-    "level": 4
   },
   {
     "name": "Xpix/syslog",
@@ -2293,42 +1519,6 @@
     "removed_lines": 6866,
     "code_percent": 67.81,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/bn",
-    "files": 37,
-    "physical_lines": 18936,
-    "code_lines": 14421,
-    "removed_lines": 4515,
-    "code_percent": 76.16,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/bn",
-    "files": 37,
-    "physical_lines": 18899,
-    "code_lines": 14409,
-    "removed_lines": 4490,
-    "code_percent": 76.24,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/ssl/statem",
-    "files": 11,
-    "physical_lines": 20418,
-    "code_lines": 14373,
-    "removed_lines": 6045,
-    "code_percent": 70.39,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/ssl/statem",
-    "files": 11,
-    "physical_lines": 20415,
-    "code_lines": 14371,
-    "removed_lines": 6044,
-    "code_percent": 70.39,
-    "level": 4
   },
   {
     "name": "Xpix/hqf",
@@ -2430,15 +1620,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_30/ssl/statem",
-    "files": 11,
-    "physical_lines": 19961,
-    "code_lines": 13805,
-    "removed_lines": 6156,
-    "code_percent": 69.16,
-    "level": 4
-  },
-  {
     "name": "Xpix/iscc",
     "files": 48,
     "physical_lines": 18463,
@@ -2457,24 +1638,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_33/crypto/bn",
-    "files": 42,
-    "physical_lines": 18380,
-    "code_lines": 13522,
-    "removed_lines": 4858,
-    "code_percent": 73.57,
-    "level": 4
-  },
-  {
-    "name": "Xpix/octeon-sdk/OCTEON-SDK/host",
-    "files": 39,
-    "physical_lines": 19924,
-    "code_lines": 13491,
-    "removed_lines": 6433,
-    "code_percent": 67.71,
-    "level": 4
-  },
-  {
     "name": "Xpix/dns",
     "files": 48,
     "physical_lines": 20075,
@@ -2482,15 +1645,6 @@
     "removed_lines": 6664,
     "code_percent": 66.8,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/bn",
-    "files": 41,
-    "physical_lines": 18059,
-    "code_lines": 13353,
-    "removed_lines": 4706,
-    "code_percent": 73.94,
-    "level": 4
   },
   {
     "name": "native",
@@ -2520,30 +1674,12 @@
     "level": 3
   },
   {
-    "name": "Xpix/octeon-sdk/OCTEON-SDK/examples",
-    "files": 55,
-    "physical_lines": 20703,
-    "code_lines": 13189,
-    "removed_lines": 7514,
-    "code_percent": 63.71,
-    "level": 4
-  },
-  {
     "name": "Xpix/snmp/dlmod",
     "files": 17,
     "physical_lines": 17061,
     "code_lines": 13173,
     "removed_lines": 3888,
     "code_percent": 77.21,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/ciscoqs_provider",
-    "files": 25,
-    "physical_lines": 15942,
-    "code_lines": 13134,
-    "removed_lines": 2808,
-    "code_percent": 82.39,
     "level": 3
   },
   {
@@ -2572,15 +1708,6 @@
     "removed_lines": 6016,
     "code_percent": 67.87,
     "level": 2
-  },
-  {
-    "name": "Xpix/snmp/SR_old/seclib",
-    "files": 47,
-    "physical_lines": 19417,
-    "code_lines": 12651,
-    "removed_lines": 6766,
-    "code_percent": 65.15,
-    "level": 4
   },
   {
     "name": "Xpix/flashfs",
@@ -2637,39 +1764,12 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_33/crypto/asn1",
-    "files": 69,
-    "physical_lines": 16095,
-    "code_lines": 12316,
-    "removed_lines": 3779,
-    "code_percent": 76.52,
-    "level": 4
-  },
-  {
     "name": "data-plane/np/soft-np/fp",
     "files": 10,
     "physical_lines": 19269,
     "code_lines": 12265,
     "removed_lines": 7004,
     "code_percent": 63.65,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/asn1",
-    "files": 69,
-    "physical_lines": 15977,
-    "code_lines": 12223,
-    "removed_lines": 3754,
-    "code_percent": 76.5,
-    "level": 4
-  },
-  {
-    "name": "Xpix/vitesse_drv/vtss_api_4_64m/include",
-    "files": 45,
-    "physical_lines": 34412,
-    "code_lines": 12157,
-    "removed_lines": 22255,
-    "code_percent": 35.33,
     "level": 4
   },
   {
@@ -2736,24 +1836,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_111/crypto/asn1",
-    "files": 69,
-    "physical_lines": 15237,
-    "code_lines": 11677,
-    "removed_lines": 3560,
-    "code_percent": 76.64,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/asn1",
-    "files": 69,
-    "physical_lines": 15237,
-    "code_lines": 11677,
-    "removed_lines": 3560,
-    "code_percent": 76.64,
-    "level": 4
-  },
-  {
     "name": "service/vdi/daemon",
     "files": 83,
     "physical_lines": 18373,
@@ -2788,15 +1870,6 @@
     "removed_lines": 5490,
     "code_percent": 67.88,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/bio",
-    "files": 29,
-    "physical_lines": 15045,
-    "code_lines": 11565,
-    "removed_lines": 3480,
-    "code_percent": 76.87,
-    "level": 4
   },
   {
     "name": "Xpix/ucode/ssmio-4ge",
@@ -2869,15 +1942,6 @@
     "removed_lines": 10951,
     "code_percent": 50.3,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_33/ciscoqs_provider/oqsprov",
-    "files": 13,
-    "physical_lines": 13199,
-    "code_lines": 11084,
-    "removed_lines": 2115,
-    "code_percent": 83.98,
-    "level": 4
   },
   {
     "name": "ios_comp/routing/rtmgr",
@@ -3114,42 +2178,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_111/crypto/x509",
-    "files": 37,
-    "physical_lines": 12591,
-    "code_lines": 9561,
-    "removed_lines": 3030,
-    "code_percent": 75.94,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/x509",
-    "files": 37,
-    "physical_lines": 12591,
-    "code_lines": 9561,
-    "removed_lines": 3030,
-    "code_percent": 75.94,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/x509v3",
-    "files": 44,
-    "physical_lines": 12553,
-    "code_lines": 9554,
-    "removed_lines": 2999,
-    "code_percent": 76.11,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/x509v3",
-    "files": 44,
-    "physical_lines": 12553,
-    "code_lines": 9554,
-    "removed_lines": 2999,
-    "code_percent": 76.11,
-    "level": 4
-  },
-  {
     "name": "infrastructure/ciscoasn1/compiler/BER",
     "files": 9,
     "physical_lines": 11239,
@@ -3159,48 +2187,12 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_30/crypto/bio",
-    "files": 28,
-    "physical_lines": 12133,
-    "code_lines": 9481,
-    "removed_lines": 2652,
-    "code_percent": 78.14,
-    "level": 4
-  },
-  {
     "name": "ios_comp/routing/rib/ribcommon",
     "files": 25,
     "physical_lines": 14587,
     "code_lines": 9473,
     "removed_lines": 5114,
     "code_percent": 64.94,
-    "level": 4
-  },
-  {
-    "name": "ccs/libssl",
-    "files": 24,
-    "physical_lines": 12713,
-    "code_lines": 9441,
-    "removed_lines": 3272,
-    "code_percent": 74.26,
-    "level": 2
-  },
-  {
-    "name": "ccs/libssl/ciscossl-1.1.1",
-    "files": 24,
-    "physical_lines": 12713,
-    "code_lines": 9441,
-    "removed_lines": 3272,
-    "code_percent": 74.26,
-    "level": 3
-  },
-  {
-    "name": "ccs/libssl/ciscossl-1.1.1/include",
-    "files": 24,
-    "physical_lines": 12713,
-    "code_lines": 9441,
-    "removed_lines": 3272,
-    "code_percent": 74.26,
     "level": 4
   },
   {
@@ -3219,15 +2211,6 @@
     "code_lines": 9252,
     "removed_lines": 4055,
     "code_percent": 69.53,
-    "level": 2
-  },
-  {
-    "name": "inspection/tls-proxy",
-    "files": 38,
-    "physical_lines": 12962,
-    "code_lines": 9117,
-    "removed_lines": 3845,
-    "code_percent": 70.34,
     "level": 2
   },
   {
@@ -3285,15 +2268,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/qdma_drv/qdma_access/eqdma_h10_hard_access",
-    "files": 4,
-    "physical_lines": 11339,
-    "code_lines": 8888,
-    "removed_lines": 2451,
-    "code_percent": 78.38,
-    "level": 4
-  },
-  {
     "name": "data-plane/media/vpath_if/src",
     "files": 26,
     "physical_lines": 11843,
@@ -3318,33 +2292,6 @@
     "code_lines": 8603,
     "removed_lines": 7731,
     "code_percent": 52.67,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/bio",
-    "files": 24,
-    "physical_lines": 10975,
-    "code_lines": 8580,
-    "removed_lines": 2395,
-    "code_percent": 78.18,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/bio",
-    "files": 24,
-    "physical_lines": 10975,
-    "code_lines": 8580,
-    "removed_lines": 2395,
-    "code_percent": 78.18,
-    "level": 4
-  },
-  {
-    "name": "Xpix/bcm/bcm5720",
-    "files": 3,
-    "physical_lines": 11659,
-    "code_lines": 8572,
-    "removed_lines": 3087,
-    "code_percent": 73.52,
     "level": 3
   },
   {
@@ -3420,33 +2367,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_33/crypto/rsa",
-    "files": 29,
-    "physical_lines": 11265,
-    "code_lines": 8089,
-    "removed_lines": 3176,
-    "code_percent": 71.81,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/engines",
-    "files": 26,
-    "physical_lines": 10162,
-    "code_lines": 8030,
-    "removed_lines": 2132,
-    "code_percent": 79.02,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_111_sp/engines",
-    "files": 26,
-    "physical_lines": 10168,
-    "code_lines": 8030,
-    "removed_lines": 2138,
-    "code_percent": 78.97,
-    "level": 3
-  },
-  {
     "name": "Xpix/snoopy",
     "files": 24,
     "physical_lines": 10787,
@@ -3492,15 +2412,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_33/include/internal",
-    "files": 99,
-    "physical_lines": 16990,
-    "code_lines": 7581,
-    "removed_lines": 9409,
-    "code_percent": 44.62,
-    "level": 4
-  },
-  {
     "name": "Xpix/tools/lfbff_build",
     "files": 77,
     "physical_lines": 11620,
@@ -3516,15 +2427,6 @@
     "code_lines": 7498,
     "removed_lines": 4122,
     "code_percent": 64.53,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/rsa",
-    "files": 29,
-    "physical_lines": 10406,
-    "code_lines": 7484,
-    "removed_lines": 2922,
-    "code_percent": 71.92,
     "level": 4
   },
   {
@@ -3555,15 +2457,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_33/ciscossl_oqs/tests",
-    "files": 27,
-    "physical_lines": 9168,
-    "code_lines": 7313,
-    "removed_lines": 1855,
-    "code_percent": 79.77,
-    "level": 4
-  },
-  {
     "name": "Xpix/unicorn/cte/transformers",
     "files": 22,
     "physical_lines": 9481,
@@ -3571,15 +2464,6 @@
     "removed_lines": 2169,
     "code_percent": 77.12,
     "level": 4
-  },
-  {
-    "name": "inspection/cscanners",
-    "files": 60,
-    "physical_lines": 10786,
-    "code_lines": 7304,
-    "removed_lines": 3482,
-    "code_percent": 67.72,
-    "level": 2
   },
   {
     "name": "Xpix/ctm/utf",
@@ -3600,15 +2484,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_30/crypto/cmp",
-    "files": 15,
-    "physical_lines": 10258,
-    "code_lines": 7121,
-    "removed_lines": 3137,
-    "code_percent": 69.42,
-    "level": 4
-  },
-  {
     "name": "ccs/tests",
     "files": 19,
     "physical_lines": 9678,
@@ -3616,33 +2491,6 @@
     "removed_lines": 2558,
     "code_percent": 73.57,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_33/engines",
-    "files": 18,
-    "physical_lines": 9364,
-    "code_lines": 7118,
-    "removed_lines": 2246,
-    "code_percent": 76.01,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/engines",
-    "files": 18,
-    "physical_lines": 9346,
-    "code_lines": 7106,
-    "removed_lines": 2240,
-    "code_percent": 76.03,
-    "level": 3
-  },
-  {
-    "name": "inspection/monocle/tests",
-    "files": 31,
-    "physical_lines": 8692,
-    "code_lines": 7067,
-    "removed_lines": 1625,
-    "code_percent": 81.3,
-    "level": 3
   },
   {
     "name": "Xpix/inspect/ss7",
@@ -3660,15 +2508,6 @@
     "code_lines": 7061,
     "removed_lines": 2261,
     "code_percent": 75.75,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/objects",
-    "files": 8,
-    "physical_lines": 7333,
-    "code_lines": 6990,
-    "removed_lines": 343,
-    "code_percent": 95.32,
     "level": 4
   },
   {
@@ -3714,15 +2553,6 @@
     "code_lines": 6858,
     "removed_lines": 3752,
     "code_percent": 64.64,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/cms",
-    "files": 18,
-    "physical_lines": 8667,
-    "code_lines": 6851,
-    "removed_lines": 1816,
-    "code_percent": 79.05,
     "level": 4
   },
   {
@@ -3795,15 +2625,6 @@
     "code_lines": 6738,
     "removed_lines": 622,
     "code_percent": 91.55,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/cms",
-    "files": 18,
-    "physical_lines": 8505,
-    "code_lines": 6705,
-    "removed_lines": 1800,
-    "code_percent": 78.84,
     "level": 4
   },
   {
@@ -3897,15 +2718,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_33/crypto/cmp",
-    "files": 14,
-    "physical_lines": 8552,
-    "code_lines": 6225,
-    "removed_lines": 2327,
-    "code_percent": 72.79,
-    "level": 4
-  },
-  {
     "name": "ios_comp/eigrp/ipv4/src",
     "files": 9,
     "physical_lines": 10682,
@@ -3915,24 +2727,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_33/ssl/record",
-    "files": 15,
-    "physical_lines": 9083,
-    "code_lines": 6120,
-    "removed_lines": 2963,
-    "code_percent": 67.38,
-    "level": 4
-  },
-  {
-    "name": "pylib",
-    "files": 19,
-    "physical_lines": 7904,
-    "code_lines": 6069,
-    "removed_lines": 1835,
-    "code_percent": 76.78,
-    "level": 1
-  },
-  {
     "name": "Xpix/smbfs/lib",
     "files": 20,
     "physical_lines": 9811,
@@ -3940,15 +2734,6 @@
     "removed_lines": 3742,
     "code_percent": 61.86,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/aes",
-    "files": 16,
-    "physical_lines": 7820,
-    "code_lines": 6025,
-    "removed_lines": 1795,
-    "code_percent": 77.05,
-    "level": 4
   },
   {
     "name": "ios_comp/routing/isis/internal_inc",
@@ -3969,15 +2754,6 @@
     "level": 4
   },
   {
-    "name": "pylib/pylib",
-    "files": 18,
-    "physical_lines": 7599,
-    "code_lines": 5884,
-    "removed_lines": 1715,
-    "code_percent": 77.43,
-    "level": 2
-  },
-  {
     "name": "service/smart_agent",
     "files": 19,
     "physical_lines": 9660,
@@ -3985,15 +2761,6 @@
     "removed_lines": 3816,
     "code_percent": 60.5,
     "level": 2
-  },
-  {
-    "name": "inspection/monocle/tests/unittests",
-    "files": 29,
-    "physical_lines": 7416,
-    "code_lines": 5828,
-    "removed_lines": 1588,
-    "code_percent": 78.59,
-    "level": 4
   },
   {
     "name": "Xpix/multicast/lib",
@@ -4068,30 +2835,12 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_111_sp/crypto/rsa",
-    "files": 24,
-    "physical_lines": 7325,
-    "code_lines": 5567,
-    "removed_lines": 1758,
-    "code_percent": 76.0,
-    "level": 4
-  },
-  {
     "name": "data-plane/np/soft-np/sfr",
     "files": 17,
     "physical_lines": 7534,
     "code_lines": 5561,
     "removed_lines": 1973,
     "code_percent": 73.81,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/rsa",
-    "files": 24,
-    "physical_lines": 7278,
-    "code_lines": 5539,
-    "removed_lines": 1739,
-    "code_percent": 76.11,
     "level": 4
   },
   {
@@ -4120,15 +2869,6 @@
     "removed_lines": 1781,
     "code_percent": 75.31,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/aes",
-    "files": 16,
-    "physical_lines": 6745,
-    "code_lines": 5397,
-    "removed_lines": 1348,
-    "code_percent": 80.01,
-    "level": 4
   },
   {
     "name": "Xpix/iscc/iscc_pd",
@@ -4203,15 +2943,6 @@
     "level": 3
   },
   {
-    "name": "pylib/pylib/avl",
-    "files": 12,
-    "physical_lines": 6617,
-    "code_lines": 5192,
-    "removed_lines": 1425,
-    "code_percent": 78.46,
-    "level": 3
-  },
-  {
     "name": "Xpix/cn7xxx_drv",
     "files": 6,
     "physical_lines": 7040,
@@ -4230,15 +2961,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/qdma_drv/qdma_access/qdma_soft_access",
-    "files": 3,
-    "physical_lines": 6889,
-    "code_lines": 5099,
-    "removed_lines": 1790,
-    "code_percent": 74.02,
-    "level": 4
-  },
-  {
     "name": "data-plane/tcpnorm",
     "files": 5,
     "physical_lines": 7144,
@@ -4246,24 +2968,6 @@
     "removed_lines": 2049,
     "code_percent": 71.32,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/cms",
-    "files": 15,
-    "physical_lines": 6390,
-    "code_lines": 5068,
-    "removed_lines": 1322,
-    "code_percent": 79.31,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/cms",
-    "files": 15,
-    "physical_lines": 6390,
-    "code_lines": 5068,
-    "removed_lines": 1322,
-    "code_percent": 79.31,
-    "level": 4
   },
   {
     "name": "Xpix/robin",
@@ -4401,15 +3105,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_111/asa_ext",
-    "files": 41,
-    "physical_lines": 8313,
-    "code_lines": 4850,
-    "removed_lines": 3463,
-    "code_percent": 58.34,
-    "level": 3
-  },
-  {
     "name": "data-plane/np/soft-np/bavc",
     "files": 29,
     "physical_lines": 9620,
@@ -4426,15 +3121,6 @@
     "removed_lines": 4099,
     "code_percent": 54.09,
     "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/asa_ext",
-    "files": 41,
-    "physical_lines": 8232,
-    "code_lines": 4794,
-    "removed_lines": 3438,
-    "code_percent": 58.24,
-    "level": 3
   },
   {
     "name": "data-plane/npcp",
@@ -4488,15 +3174,6 @@
     "code_lines": 4645,
     "removed_lines": 3769,
     "code_percent": 55.21,
-    "level": 3
-  },
-  {
-    "name": "Xpix/linux/stubldr",
-    "files": 7,
-    "physical_lines": 6451,
-    "code_lines": 4619,
-    "removed_lines": 1832,
-    "code_percent": 71.6,
     "level": 3
   },
   {
@@ -4563,15 +3240,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_33/asa_ext",
-    "files": 41,
-    "physical_lines": 7697,
-    "code_lines": 4516,
-    "removed_lines": 3181,
-    "code_percent": 58.67,
-    "level": 3
-  },
-  {
     "name": "Xpix/solibs",
     "files": 14,
     "physical_lines": 5430,
@@ -4579,15 +3247,6 @@
     "removed_lines": 934,
     "code_percent": 82.8,
     "level": 2
-  },
-  {
-    "name": "Xpix/snmp/SR_old/include",
-    "files": 70,
-    "physical_lines": 10133,
-    "code_lines": 4445,
-    "removed_lines": 5688,
-    "code_percent": 43.87,
-    "level": 4
   },
   {
     "name": "Xpix/boot/biosdisk",
@@ -4642,15 +3301,6 @@
     "removed_lines": 1540,
     "code_percent": 73.89,
     "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/asa_ext",
-    "files": 41,
-    "physical_lines": 7515,
-    "code_lines": 4333,
-    "removed_lines": 3182,
-    "code_percent": 57.66,
-    "level": 3
   },
   {
     "name": "Xpix/ioscomp_h/routing/rtmgr",
@@ -4788,48 +3438,12 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_111/asa_ext/library_provided",
-    "files": 33,
-    "physical_lines": 7164,
-    "code_lines": 4076,
-    "removed_lines": 3088,
-    "code_percent": 56.9,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/asa_ext/library_provided",
-    "files": 33,
-    "physical_lines": 7139,
-    "code_lines": 4069,
-    "removed_lines": 3070,
-    "code_percent": 57.0,
-    "level": 4
-  },
-  {
     "name": "ios_comp/eigrp/parser/exec",
     "files": 58,
     "physical_lines": 7466,
     "code_lines": 4058,
     "removed_lines": 3408,
     "code_percent": 54.35,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/cmp",
-    "files": 8,
-    "physical_lines": 6635,
-    "code_lines": 4048,
-    "removed_lines": 2587,
-    "code_percent": 61.01,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/cmp",
-    "files": 8,
-    "physical_lines": 6635,
-    "code_lines": 4048,
-    "removed_lines": 2587,
-    "code_percent": 61.01,
     "level": 4
   },
   {
@@ -4851,15 +3465,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_30/ssl/record",
-    "files": 9,
-    "physical_lines": 6024,
-    "code_lines": 3965,
-    "removed_lines": 2059,
-    "code_percent": 65.82,
-    "level": 4
-  },
-  {
     "name": "Xpix/inspect/gtp/ha",
     "files": 26,
     "physical_lines": 5550,
@@ -4876,15 +3481,6 @@
     "removed_lines": 1622,
     "code_percent": 70.85,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_111_sp/ssl/record",
-    "files": 8,
-    "physical_lines": 5949,
-    "code_lines": 3935,
-    "removed_lines": 2014,
-    "code_percent": 66.15,
-    "level": 4
   },
   {
     "name": "Xpix/sts",
@@ -4905,24 +3501,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_111/crypto/engine",
-    "files": 25,
-    "physical_lines": 5368,
-    "code_lines": 3888,
-    "removed_lines": 1480,
-    "code_percent": 72.43,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/engine",
-    "files": 25,
-    "physical_lines": 5368,
-    "code_lines": 3888,
-    "removed_lines": 1480,
-    "code_percent": 72.43,
-    "level": 4
-  },
-  {
     "name": "Xpix/controlplane",
     "files": 27,
     "physical_lines": 6858,
@@ -4930,15 +3508,6 @@
     "removed_lines": 3005,
     "code_percent": 56.18,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_111/ssl/record",
-    "files": 8,
-    "physical_lines": 5821,
-    "code_lines": 3840,
-    "removed_lines": 1981,
-    "code_percent": 65.97,
-    "level": 4
   },
   {
     "name": "Xpix/ccmctl",
@@ -4950,24 +3519,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_111/crypto/rand",
-    "files": 11,
-    "physical_lines": 5800,
-    "code_lines": 3835,
-    "removed_lines": 1965,
-    "code_percent": 66.12,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/include/crypto",
-    "files": 85,
-    "physical_lines": 6158,
-    "code_lines": 3831,
-    "removed_lines": 2327,
-    "code_percent": 62.21,
-    "level": 4
-  },
-  {
     "name": "ios_comp/routing/tableid-ha",
     "files": 17,
     "physical_lines": 6154,
@@ -4975,15 +3526,6 @@
     "removed_lines": 2327,
     "code_percent": 62.19,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/rand",
-    "files": 11,
-    "physical_lines": 5792,
-    "code_lines": 3826,
-    "removed_lines": 1966,
-    "code_percent": 66.06,
-    "level": 4
   },
   {
     "name": "Xpix/inspect/mgcp",
@@ -5020,15 +3562,6 @@
     "removed_lines": 2860,
     "code_percent": 57.04,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/asa_ext/library_provided",
-    "files": 33,
-    "physical_lines": 6609,
-    "code_lines": 3795,
-    "removed_lines": 2814,
-    "code_percent": 57.42,
-    "level": 4
   },
   {
     "name": "Xpix/rms",
@@ -5101,60 +3634,6 @@
     "removed_lines": 2189,
     "code_percent": 62.48,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_111/engines/cfom",
-    "files": 12,
-    "physical_lines": 4519,
-    "code_lines": 3640,
-    "removed_lines": 879,
-    "code_percent": 80.55,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/engines/cfom",
-    "files": 12,
-    "physical_lines": 4525,
-    "code_lines": 3640,
-    "removed_lines": 885,
-    "code_percent": 80.44,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/modes",
-    "files": 12,
-    "physical_lines": 4736,
-    "code_lines": 3640,
-    "removed_lines": 1096,
-    "code_percent": 76.86,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/asa_ext/library_provided",
-    "files": 33,
-    "physical_lines": 6427,
-    "code_lines": 3612,
-    "removed_lines": 2815,
-    "code_percent": 56.2,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/modes",
-    "files": 11,
-    "physical_lines": 4600,
-    "code_lines": 3593,
-    "removed_lines": 1007,
-    "code_percent": 78.11,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/modes",
-    "files": 11,
-    "physical_lines": 4600,
-    "code_lines": 3593,
-    "removed_lines": 1007,
-    "code_percent": 78.11,
-    "level": 4
   },
   {
     "name": "Xpix/websns",
@@ -5247,15 +3726,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_30/include/crypto",
-    "files": 83,
-    "physical_lines": 5732,
-    "code_lines": 3494,
-    "removed_lines": 2238,
-    "code_percent": 60.96,
-    "level": 4
-  },
-  {
     "name": "Xpix/ztna/client_less/utils",
     "files": 6,
     "physical_lines": 5345,
@@ -5308,15 +3778,6 @@
     "removed_lines": 958,
     "code_percent": 78.13,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/modes",
-    "files": 11,
-    "physical_lines": 4451,
-    "code_lines": 3393,
-    "removed_lines": 1058,
-    "code_percent": 76.23,
-    "level": 4
   },
   {
     "name": "data-plane/np/soft-np/netflow",
@@ -5382,15 +3843,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/octeon-sdk/OCTEON-SDK/components",
-    "files": 14,
-    "physical_lines": 5210,
-    "code_lines": 3299,
-    "removed_lines": 1911,
-    "code_percent": 63.32,
-    "level": 4
-  },
-  {
     "name": "Xpix/memif_drv/libmemif",
     "files": 6,
     "physical_lines": 4375,
@@ -5418,15 +3870,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_33/crypto/encode_decode",
-    "files": 9,
-    "physical_lines": 4563,
-    "code_lines": 3239,
-    "removed_lines": 1324,
-    "code_percent": 70.98,
-    "level": 4
-  },
-  {
     "name": "service/system-id",
     "files": 15,
     "physical_lines": 4869,
@@ -5434,15 +3877,6 @@
     "removed_lines": 1635,
     "code_percent": 66.42,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/engine",
-    "files": 23,
-    "physical_lines": 4521,
-    "code_lines": 3226,
-    "removed_lines": 1295,
-    "code_percent": 71.36,
-    "level": 4
   },
   {
     "name": "Xpix/scansafe",
@@ -5461,15 +3895,6 @@
     "removed_lines": 1192,
     "code_percent": 72.79,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/engine",
-    "files": 23,
-    "physical_lines": 4451,
-    "code_lines": 3182,
-    "removed_lines": 1269,
-    "code_percent": 71.49,
-    "level": 4
   },
   {
     "name": "robin-root/simulator/lina-simulator/src",
@@ -5497,24 +3922,6 @@
     "removed_lines": 999,
     "code_percent": 75.94,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/ts",
-    "files": 12,
-    "physical_lines": 3966,
-    "code_lines": 3137,
-    "removed_lines": 829,
-    "code_percent": 79.1,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/ts",
-    "files": 12,
-    "physical_lines": 3966,
-    "code_lines": 3137,
-    "removed_lines": 829,
-    "code_percent": 79.1,
-    "level": 4
   },
   {
     "name": "Xpix/inspect/rtsp",
@@ -5580,33 +3987,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_33/crypto/pem",
-    "files": 12,
-    "physical_lines": 3803,
-    "code_lines": 2980,
-    "removed_lines": 823,
-    "code_percent": 78.36,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/aes",
-    "files": 10,
-    "physical_lines": 3632,
-    "code_lines": 2979,
-    "removed_lines": 653,
-    "code_percent": 82.02,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/aes",
-    "files": 10,
-    "physical_lines": 3631,
-    "code_lines": 2978,
-    "removed_lines": 653,
-    "code_percent": 82.02,
-    "level": 4
-  },
-  {
     "name": "Xpix/code-sign/verify",
     "files": 6,
     "physical_lines": 4406,
@@ -5616,15 +3996,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_30/crypto/pem",
-    "files": 12,
-    "physical_lines": 3788,
-    "code_lines": 2969,
-    "removed_lines": 819,
-    "code_percent": 78.38,
-    "level": 4
-  },
-  {
     "name": "Xpix/ztna/common",
     "files": 13,
     "physical_lines": 3983,
@@ -5632,15 +4003,6 @@
     "removed_lines": 1023,
     "code_percent": 74.32,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/encode_decode",
-    "files": 9,
-    "physical_lines": 4217,
-    "code_lines": 2956,
-    "removed_lines": 1261,
-    "code_percent": 70.1,
-    "level": 4
   },
   {
     "name": "infrastructure/ssp-ntp",
@@ -5658,24 +4020,6 @@
     "code_lines": 2899,
     "removed_lines": 1121,
     "code_percent": 72.11,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/sha",
-    "files": 9,
-    "physical_lines": 3609,
-    "code_lines": 2878,
-    "removed_lines": 731,
-    "code_percent": 79.75,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/sha",
-    "files": 9,
-    "physical_lines": 3609,
-    "code_lines": 2878,
-    "removed_lines": 731,
-    "code_percent": 79.75,
     "level": 4
   },
   {
@@ -5733,33 +4077,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_30/crypto/ts",
-    "files": 12,
-    "physical_lines": 3472,
-    "code_lines": 2742,
-    "removed_lines": 730,
-    "code_percent": 78.97,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/dh",
-    "files": 16,
-    "physical_lines": 3654,
-    "code_lines": 2741,
-    "removed_lines": 913,
-    "code_percent": 75.01,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/ts",
-    "files": 12,
-    "physical_lines": 3462,
-    "code_lines": 2736,
-    "removed_lines": 726,
-    "code_percent": 79.03,
-    "level": 4
-  },
-  {
     "name": "data-plane/media/vpath_if.1.0.1",
     "files": 18,
     "physical_lines": 4515,
@@ -5767,33 +4084,6 @@
     "removed_lines": 1780,
     "code_percent": 60.58,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/dh",
-    "files": 16,
-    "physical_lines": 3648,
-    "code_lines": 2733,
-    "removed_lines": 915,
-    "code_percent": 74.92,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/dh",
-    "files": 15,
-    "physical_lines": 3476,
-    "code_lines": 2723,
-    "removed_lines": 753,
-    "code_percent": 78.34,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/dh",
-    "files": 15,
-    "physical_lines": 3476,
-    "code_lines": 2723,
-    "removed_lines": 753,
-    "code_percent": 78.34,
-    "level": 4
   },
   {
     "name": "Xpix/rest-api",
@@ -5812,15 +4102,6 @@
     "removed_lines": 1223,
     "code_percent": 68.77,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/sha",
-    "files": 9,
-    "physical_lines": 3412,
-    "code_lines": 2685,
-    "removed_lines": 727,
-    "code_percent": 78.69,
-    "level": 4
   },
   {
     "name": "infrastructure/ciscoasn1/ber_source",
@@ -5848,24 +4129,6 @@
     "removed_lines": 140,
     "code_percent": 95.0,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/pem",
-    "files": 11,
-    "physical_lines": 3278,
-    "code_lines": 2642,
-    "removed_lines": 636,
-    "code_percent": 80.6,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/pem",
-    "files": 11,
-    "physical_lines": 3279,
-    "code_lines": 2642,
-    "removed_lines": 637,
-    "code_percent": 80.57,
-    "level": 4
   },
   {
     "name": "Xpix/ikev2/granite/datastructs",
@@ -5940,15 +4203,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_33/providers/common",
-    "files": 40,
-    "physical_lines": 4433,
-    "code_lines": 2580,
-    "removed_lines": 1853,
-    "code_percent": 58.2,
-    "level": 4
-  },
-  {
     "name": "infrastructure/pdts/proc",
     "files": 7,
     "physical_lines": 4207,
@@ -5956,15 +4210,6 @@
     "removed_lines": 1628,
     "code_percent": 61.3,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/pkcs7",
-    "files": 11,
-    "physical_lines": 3225,
-    "code_lines": 2565,
-    "removed_lines": 660,
-    "code_percent": 79.53,
-    "level": 4
   },
   {
     "name": "Xpix/unicorn/ak47/fibers",
@@ -5985,24 +4230,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_33/crypto/pkcs7",
-    "files": 11,
-    "physical_lines": 3198,
-    "code_lines": 2542,
-    "removed_lines": 656,
-    "code_percent": 79.49,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/include/internal",
-    "files": 38,
-    "physical_lines": 4536,
-    "code_lines": 2540,
-    "removed_lines": 1996,
-    "code_percent": 56.0,
-    "level": 4
-  },
-  {
     "name": "Xpix/unicorn/contrib/sed",
     "files": 17,
     "physical_lines": 3531,
@@ -6021,15 +4248,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_30/providers/common",
-    "files": 39,
-    "physical_lines": 4325,
-    "code_lines": 2504,
-    "removed_lines": 1821,
-    "code_percent": 57.9,
-    "level": 4
-  },
-  {
     "name": "infrastructure/registry",
     "files": 6,
     "physical_lines": 3402,
@@ -6045,24 +4263,6 @@
     "code_lines": 2476,
     "removed_lines": 993,
     "code_percent": 71.38,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/ocsp",
-    "files": 11,
-    "physical_lines": 3378,
-    "code_lines": 2472,
-    "removed_lines": 906,
-    "code_percent": 73.18,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/ocsp",
-    "files": 11,
-    "physical_lines": 3378,
-    "code_lines": 2472,
-    "removed_lines": 906,
-    "code_percent": 73.18,
     "level": 4
   },
   {
@@ -6129,15 +4329,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_30/crypto/sha",
-    "files": 8,
-    "physical_lines": 3088,
-    "code_lines": 2420,
-    "removed_lines": 668,
-    "code_percent": 78.37,
-    "level": 4
-  },
-  {
     "name": "Xpix/tacplus",
     "files": 2,
     "physical_lines": 3558,
@@ -6145,24 +4336,6 @@
     "removed_lines": 1157,
     "code_percent": 67.48,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/dsa",
-    "files": 14,
-    "physical_lines": 3142,
-    "code_lines": 2380,
-    "removed_lines": 762,
-    "code_percent": 75.75,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/dsa",
-    "files": 14,
-    "physical_lines": 3142,
-    "code_lines": 2380,
-    "removed_lines": 762,
-    "code_percent": 75.75,
-    "level": 4
   },
   {
     "name": "Xpix/sse/http",
@@ -6192,24 +4365,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_111_sp/crypto/des",
-    "files": 27,
-    "physical_lines": 3083,
-    "code_lines": 2358,
-    "removed_lines": 725,
-    "code_percent": 76.48,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/des",
-    "files": 27,
-    "physical_lines": 3078,
-    "code_lines": 2354,
-    "removed_lines": 724,
-    "code_percent": 76.48,
-    "level": 4
-  },
-  {
     "name": "Xpix/acvp/dump",
     "files": 18,
     "physical_lines": 2709,
@@ -6237,48 +4392,12 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_33/crypto/dsa",
-    "files": 16,
-    "physical_lines": 3168,
-    "code_lines": 2329,
-    "removed_lines": 839,
-    "code_percent": 73.52,
-    "level": 4
-  },
-  {
     "name": "Xpix/unicorn/contrib/alcab",
     "files": 16,
     "physical_lines": 3666,
     "code_lines": 2329,
     "removed_lines": 1337,
     "code_percent": 63.53,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/pkcs7",
-    "files": 10,
-    "physical_lines": 2916,
-    "code_lines": 2322,
-    "removed_lines": 594,
-    "code_percent": 79.63,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/pkcs7",
-    "files": 10,
-    "physical_lines": 2916,
-    "code_lines": 2322,
-    "removed_lines": 594,
-    "code_percent": 79.63,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/pkcs12",
-    "files": 17,
-    "physical_lines": 2970,
-    "code_lines": 2307,
-    "removed_lines": 663,
-    "code_percent": 77.68,
     "level": 4
   },
   {
@@ -6289,15 +4408,6 @@
     "removed_lines": 655,
     "code_percent": 77.85,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/dsa",
-    "files": 16,
-    "physical_lines": 3119,
-    "code_lines": 2297,
-    "removed_lines": 822,
-    "code_percent": 73.65,
-    "level": 4
   },
   {
     "name": "Xpix/socks_proxy/socks_proxy_utest",
@@ -6345,30 +4455,12 @@
     "level": 3
   },
   {
-    "name": "ap/sas/sas/avc_engine",
-    "files": 11,
-    "physical_lines": 3420,
-    "code_lines": 2259,
-    "removed_lines": 1161,
-    "code_percent": 66.05,
-    "level": 4
-  },
-  {
     "name": "Xpix/smbfs/netsmb/xnu",
     "files": 8,
     "physical_lines": 2855,
     "code_lines": 2225,
     "removed_lines": 630,
     "code_percent": 77.93,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/conf",
-    "files": 10,
-    "physical_lines": 2922,
-    "code_lines": 2220,
-    "removed_lines": 702,
-    "code_percent": 75.98,
     "level": 4
   },
   {
@@ -6397,33 +4489,6 @@
     "removed_lines": 1038,
     "code_percent": 67.97,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/conf",
-    "files": 10,
-    "physical_lines": 2877,
-    "code_lines": 2198,
-    "removed_lines": 679,
-    "code_percent": 76.4,
-    "level": 4
-  },
-  {
-    "name": "inspection/tls-proxy/tests",
-    "files": 9,
-    "physical_lines": 2831,
-    "code_lines": 2193,
-    "removed_lines": 638,
-    "code_percent": 77.46,
-    "level": 3
-  },
-  {
-    "name": "inspection/tls-proxy/tests/unittests",
-    "files": 9,
-    "physical_lines": 2831,
-    "code_lines": 2193,
-    "removed_lines": 638,
-    "code_percent": 77.46,
-    "level": 4
   },
   {
     "name": "Xpix/platform/asa",
@@ -6459,15 +4524,6 @@
     "code_lines": 2169,
     "removed_lines": 4687,
     "code_percent": 31.64,
-    "level": 4
-  },
-  {
-    "name": "ap/sas/third_party/bson",
-    "files": 10,
-    "physical_lines": 2946,
-    "code_lines": 2164,
-    "removed_lines": 782,
-    "code_percent": 73.46,
     "level": 4
   },
   {
@@ -6534,15 +4590,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_30/crypto/pkcs12",
-    "files": 17,
-    "physical_lines": 2740,
-    "code_lines": 2101,
-    "removed_lines": 639,
-    "code_percent": 76.68,
-    "level": 4
-  },
-  {
     "name": "Xpix/cloud_cp_proxy",
     "files": 5,
     "physical_lines": 2617,
@@ -6568,24 +4615,6 @@
     "removed_lines": 473,
     "code_percent": 81.48,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_33/providers/fips",
-    "files": 5,
-    "physical_lines": 2711,
-    "code_lines": 2078,
-    "removed_lines": 633,
-    "code_percent": 76.65,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/store",
-    "files": 8,
-    "physical_lines": 2834,
-    "code_lines": 2058,
-    "removed_lines": 776,
-    "code_percent": 72.62,
-    "level": 4
   },
   {
     "name": "Xpix/fault-mgr",
@@ -6615,39 +4644,12 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_30/crypto/store",
-    "files": 8,
-    "physical_lines": 2826,
-    "code_lines": 2056,
-    "removed_lines": 770,
-    "code_percent": 72.75,
-    "level": 4
-  },
-  {
     "name": "Xpix/tools/Wireshark_Plugins/ccl-plugin",
     "files": 2,
     "physical_lines": 2981,
     "code_lines": 2056,
     "removed_lines": 925,
     "code_percent": 68.97,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/store",
-    "files": 7,
-    "physical_lines": 2799,
-    "code_lines": 2047,
-    "removed_lines": 752,
-    "code_percent": 73.13,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/store",
-    "files": 7,
-    "physical_lines": 2799,
-    "code_lines": 2047,
-    "removed_lines": 752,
-    "code_percent": 73.13,
     "level": 4
   },
   {
@@ -6658,33 +4660,6 @@
     "removed_lines": 717,
     "code_percent": 74.0,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/comp",
-    "files": 6,
-    "physical_lines": 2550,
-    "code_lines": 2035,
-    "removed_lines": 515,
-    "code_percent": 79.8,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/ocsp",
-    "files": 11,
-    "physical_lines": 2756,
-    "code_lines": 2028,
-    "removed_lines": 728,
-    "code_percent": 73.58,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/ocsp",
-    "files": 11,
-    "physical_lines": 2754,
-    "code_lines": 2026,
-    "removed_lines": 728,
-    "code_percent": 73.57,
-    "level": 4
   },
   {
     "name": "Xpix/unicorn/cte/activex",
@@ -6732,15 +4707,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_33/ciscoqs_provider/test",
-    "files": 11,
-    "physical_lines": 2648,
-    "code_lines": 1984,
-    "removed_lines": 664,
-    "code_percent": 74.92,
-    "level": 4
-  },
-  {
     "name": "ccs/ccm_lib/ccm_n3_engine_lib",
     "files": 32,
     "physical_lines": 2968,
@@ -6777,24 +4743,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_111/crypto/conf",
-    "files": 10,
-    "physical_lines": 2553,
-    "code_lines": 1964,
-    "removed_lines": 589,
-    "code_percent": 76.93,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/conf",
-    "files": 10,
-    "physical_lines": 2553,
-    "code_lines": 1964,
-    "removed_lines": 589,
-    "code_percent": 76.93,
-    "level": 4
-  },
-  {
     "name": "Xpix/boot/idp_dbg/biosdisk",
     "files": 1,
     "physical_lines": 2772,
@@ -6822,15 +4770,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_33/crypto/des",
-    "files": 22,
-    "physical_lines": 2621,
-    "code_lines": 1924,
-    "removed_lines": 697,
-    "code_percent": 73.41,
-    "level": 4
-  },
-  {
     "name": "Xpix/kcfpga_drv/plaintext",
     "files": 1,
     "physical_lines": 2599,
@@ -6838,15 +4777,6 @@
     "removed_lines": 678,
     "code_percent": 73.91,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/des",
-    "files": 22,
-    "physical_lines": 2623,
-    "code_lines": 1919,
-    "removed_lines": 704,
-    "code_percent": 73.16,
-    "level": 4
   },
   {
     "name": "Xpix/auth_agent/agent-process",
@@ -6876,33 +4806,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_30/providers/fips",
-    "files": 5,
-    "physical_lines": 2458,
-    "code_lines": 1882,
-    "removed_lines": 576,
-    "code_percent": 76.57,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/pkcs12",
-    "files": 17,
-    "physical_lines": 2456,
-    "code_lines": 1868,
-    "removed_lines": 588,
-    "code_percent": 76.06,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/pkcs12",
-    "files": 17,
-    "physical_lines": 2456,
-    "code_lines": 1868,
-    "removed_lines": 588,
-    "code_percent": 76.06,
-    "level": 4
-  },
-  {
     "name": "Xpix/ssm",
     "files": 14,
     "physical_lines": 2779,
@@ -6921,24 +4824,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_111/crypto/dso",
-    "files": 8,
-    "physical_lines": 2453,
-    "code_lines": 1849,
-    "removed_lines": 604,
-    "code_percent": 75.38,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/dso",
-    "files": 8,
-    "physical_lines": 2453,
-    "code_lines": 1849,
-    "removed_lines": 604,
-    "code_percent": 75.38,
-    "level": 4
-  },
-  {
     "name": "infrastructure/lina/include",
     "files": 30,
     "physical_lines": 3060,
@@ -6946,24 +4831,6 @@
     "removed_lines": 1237,
     "code_percent": 59.58,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/dso",
-    "files": 8,
-    "physical_lines": 2427,
-    "code_lines": 1822,
-    "removed_lines": 605,
-    "code_percent": 75.07,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/rand",
-    "files": 10,
-    "physical_lines": 2622,
-    "code_lines": 1821,
-    "removed_lines": 801,
-    "code_percent": 69.45,
-    "level": 4
   },
   {
     "name": "Xpix/sse/redisclient",
@@ -6991,15 +4858,6 @@
     "removed_lines": 791,
     "code_percent": 69.42,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/dso",
-    "files": 8,
-    "physical_lines": 2403,
-    "code_lines": 1796,
-    "removed_lines": 607,
-    "code_percent": 74.74,
-    "level": 4
   },
   {
     "name": "Xpix/unicorn/contrib/icu-3.4.1",
@@ -7164,24 +5022,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_111/crypto/ui",
-    "files": 6,
-    "physical_lines": 2090,
-    "code_lines": 1690,
-    "removed_lines": 400,
-    "code_percent": 80.86,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/ui",
-    "files": 6,
-    "physical_lines": 2090,
-    "code_lines": 1690,
-    "removed_lines": 400,
-    "code_percent": 80.86,
-    "level": 4
-  },
-  {
     "name": "Xpix/boot/idp_dbg/rommon",
     "files": 1,
     "physical_lines": 2470,
@@ -7209,15 +5049,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_33/crypto/property",
-    "files": 7,
-    "physical_lines": 2132,
-    "code_lines": 1666,
-    "removed_lines": 466,
-    "code_percent": 78.14,
-    "level": 4
-  },
-  {
     "name": "Xpix/ikev2/utf",
     "files": 9,
     "physical_lines": 2171,
@@ -7234,24 +5065,6 @@
     "removed_lines": 645,
     "code_percent": 71.99,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/ct",
-    "files": 11,
-    "physical_lines": 2374,
-    "code_lines": 1655,
-    "removed_lines": 719,
-    "code_percent": 69.71,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/property",
-    "files": 7,
-    "physical_lines": 2122,
-    "code_lines": 1654,
-    "removed_lines": 468,
-    "code_percent": 77.95,
-    "level": 4
   },
   {
     "name": "Xpix/platform/include",
@@ -7317,24 +5130,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_30/crypto/ui",
-    "files": 6,
-    "physical_lines": 2017,
-    "code_lines": 1629,
-    "removed_lines": 388,
-    "code_percent": 80.76,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/ciscossl_oqs/scripts",
-    "files": 11,
-    "physical_lines": 1782,
-    "code_lines": 1628,
-    "removed_lines": 154,
-    "code_percent": 91.36,
-    "level": 4
-  },
-  {
     "name": "infrastructure/diskkey",
     "files": 7,
     "physical_lines": 2582,
@@ -7342,51 +5137,6 @@
     "removed_lines": 957,
     "code_percent": 62.94,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/ct",
-    "files": 11,
-    "physical_lines": 2337,
-    "code_lines": 1621,
-    "removed_lines": 716,
-    "code_percent": 69.36,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/rand",
-    "files": 9,
-    "physical_lines": 2337,
-    "code_lines": 1616,
-    "removed_lines": 721,
-    "code_percent": 69.15,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/ui",
-    "files": 6,
-    "physical_lines": 2008,
-    "code_lines": 1615,
-    "removed_lines": 393,
-    "code_percent": 80.43,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/ct",
-    "files": 11,
-    "physical_lines": 2320,
-    "code_lines": 1607,
-    "removed_lines": 713,
-    "code_percent": 69.27,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/ct",
-    "files": 11,
-    "physical_lines": 2320,
-    "code_lines": 1607,
-    "removed_lines": 713,
-    "code_percent": 69.27,
-    "level": 4
   },
   {
     "name": "Xpix/libsrtp/srtp",
@@ -7422,15 +5172,6 @@
     "code_lines": 1582,
     "removed_lines": 2018,
     "code_percent": 43.94,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/hpke",
-    "files": 2,
-    "physical_lines": 1992,
-    "code_lines": 1577,
-    "removed_lines": 415,
-    "code_percent": 79.17,
     "level": 4
   },
   {
@@ -7470,24 +5211,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/data-plane",
-    "files": 2,
-    "physical_lines": 2126,
-    "code_lines": 1547,
-    "removed_lines": 579,
-    "code_percent": 72.77,
-    "level": 2
-  },
-  {
-    "name": "Xpix/data-plane/dispatch",
-    "files": 2,
-    "physical_lines": 2126,
-    "code_lines": 1547,
-    "removed_lines": 579,
-    "code_percent": 72.77,
-    "level": 3
-  },
-  {
     "name": "Xpix/ztna/token",
     "files": 12,
     "physical_lines": 2292,
@@ -7495,24 +5218,6 @@
     "removed_lines": 745,
     "code_percent": 67.5,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/kdf",
-    "files": 10,
-    "physical_lines": 2223,
-    "code_lines": 1547,
-    "removed_lines": 676,
-    "code_percent": 69.59,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/kdf",
-    "files": 10,
-    "physical_lines": 2223,
-    "code_lines": 1547,
-    "removed_lines": 676,
-    "code_percent": 69.59,
-    "level": 4
   },
   {
     "name": "Xpix/username_cert",
@@ -7539,15 +5244,6 @@
     "code_lines": 1545,
     "removed_lines": 731,
     "code_percent": 67.88,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/http",
-    "files": 3,
-    "physical_lines": 1924,
-    "code_lines": 1534,
-    "removed_lines": 390,
-    "code_percent": 79.73,
     "level": 4
   },
   {
@@ -7614,24 +5310,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_111/include/crypto",
-    "files": 29,
-    "physical_lines": 2533,
-    "code_lines": 1473,
-    "removed_lines": 1060,
-    "code_percent": 58.15,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/include/crypto",
-    "files": 29,
-    "physical_lines": 2533,
-    "code_lines": 1473,
-    "removed_lines": 1060,
-    "code_percent": 58.15,
-    "level": 4
-  },
-  {
     "name": "Xpix/dbgcli",
     "files": 13,
     "physical_lines": 2544,
@@ -7650,15 +5328,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_30/crypto/ffc",
-    "files": 7,
-    "physical_lines": 2059,
-    "code_lines": 1448,
-    "removed_lines": 611,
-    "code_percent": 70.33,
-    "level": 4
-  },
-  {
     "name": "Xpix/code-sign/parser",
     "files": 7,
     "physical_lines": 2209,
@@ -7668,15 +5337,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/octeon-sdk/OCTEON-TurboNIC/firmware",
-    "files": 7,
-    "physical_lines": 1938,
-    "code_lines": 1440,
-    "removed_lines": 498,
-    "code_percent": 74.3,
-    "level": 4
-  },
-  {
     "name": "Xpix/kcfpga_drv/dtls",
     "files": 1,
     "physical_lines": 1932,
@@ -7684,24 +5344,6 @@
     "removed_lines": 493,
     "code_percent": 74.48,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/ffc",
-    "files": 7,
-    "physical_lines": 2046,
-    "code_lines": 1439,
-    "removed_lines": 607,
-    "code_percent": 70.33,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/http",
-    "files": 3,
-    "physical_lines": 1813,
-    "code_lines": 1437,
-    "removed_lines": 376,
-    "code_percent": 79.26,
-    "level": 4
   },
   {
     "name": "ccs/ccs_lib/messaging",
@@ -7830,24 +5472,6 @@
     "level": 4
   },
   {
-    "name": "ap/sas/third_party/md5",
-    "files": 6,
-    "physical_lines": 2246,
-    "code_lines": 1348,
-    "removed_lines": 898,
-    "code_percent": 60.02,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/err",
-    "files": 8,
-    "physical_lines": 1783,
-    "code_lines": 1346,
-    "removed_lines": 437,
-    "code_percent": 75.49,
-    "level": 4
-  },
-  {
     "name": "Xpix/acvp/server",
     "files": 16,
     "physical_lines": 1748,
@@ -7911,15 +5535,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_33/crypto/objects",
-    "files": 7,
-    "physical_lines": 1641,
-    "code_lines": 1265,
-    "removed_lines": 376,
-    "code_percent": 77.09,
-    "level": 4
-  },
-  {
     "name": "Xpix/libsrtp/crypto/include",
     "files": 28,
     "physical_lines": 3680,
@@ -7954,15 +5569,6 @@
     "removed_lines": 1495,
     "code_percent": 45.46,
     "level": 3
-  },
-  {
-    "name": "inspection/monocle/tests/stand_alone",
-    "files": 2,
-    "physical_lines": 1276,
-    "code_lines": 1239,
-    "removed_lines": 37,
-    "code_percent": 97.1,
-    "level": 4
   },
   {
     "name": "ios_comp/routing/clns/internal_inc",
@@ -8043,15 +5649,6 @@
     "code_lines": 1203,
     "removed_lines": 589,
     "code_percent": 67.13,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/err",
-    "files": 6,
-    "physical_lines": 1569,
-    "code_lines": 1202,
-    "removed_lines": 367,
-    "code_percent": 76.61,
     "level": 4
   },
   {
@@ -8217,24 +5814,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_111/crypto/objects",
-    "files": 6,
-    "physical_lines": 1433,
-    "code_lines": 1122,
-    "removed_lines": 311,
-    "code_percent": 78.3,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/objects",
-    "files": 7,
-    "physical_lines": 1459,
-    "code_lines": 1114,
-    "removed_lines": 345,
-    "code_percent": 76.35,
-    "level": 4
-  },
-  {
     "name": "Xpix/slib/lfbff",
     "files": 4,
     "physical_lines": 1362,
@@ -8271,15 +5850,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_30/crypto/crmf",
-    "files": 6,
-    "physical_lines": 1764,
-    "code_lines": 1084,
-    "removed_lines": 680,
-    "code_percent": 61.45,
-    "level": 4
-  },
-  {
     "name": "Xpix/acvp/gen_tc",
     "files": 18,
     "physical_lines": 1370,
@@ -8289,15 +5859,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_33/crypto/srp",
-    "files": 2,
-    "physical_lines": 1413,
-    "code_lines": 1075,
-    "removed_lines": 338,
-    "code_percent": 76.08,
-    "level": 4
-  },
-  {
     "name": "infrastructure/event-rpc/include",
     "files": 21,
     "physical_lines": 2873,
@@ -8305,15 +5866,6 @@
     "removed_lines": 1800,
     "code_percent": 37.35,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/srp",
-    "files": 2,
-    "physical_lines": 1410,
-    "code_lines": 1072,
-    "removed_lines": 338,
-    "code_percent": 76.03,
-    "level": 4
   },
   {
     "name": "Xpix/kcfpga_drv/include",
@@ -8370,42 +5922,6 @@
     "level": 4
   },
   {
-    "name": "inspection/scanners",
-    "files": 2,
-    "physical_lines": 2133,
-    "code_lines": 1047,
-    "removed_lines": 1086,
-    "code_percent": 49.09,
-    "level": 2
-  },
-  {
-    "name": "inspection/scanners/webcat",
-    "files": 2,
-    "physical_lines": 2133,
-    "code_lines": 1047,
-    "removed_lines": 1086,
-    "code_percent": 49.09,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/crmf",
-    "files": 5,
-    "physical_lines": 1625,
-    "code_lines": 1047,
-    "removed_lines": 578,
-    "code_percent": 64.43,
-    "level": 4
-  },
-  {
-    "name": "inspection/scanners/webcat/webcat",
-    "files": 2,
-    "physical_lines": 2133,
-    "code_lines": 1047,
-    "removed_lines": 1086,
-    "code_percent": 49.09,
-    "level": 4
-  },
-  {
     "name": "Xpix/dbgtrace_condition",
     "files": 8,
     "physical_lines": 1784,
@@ -8415,39 +5931,12 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_30/crypto/cast",
-    "files": 7,
-    "physical_lines": 1198,
-    "code_lines": 1045,
-    "removed_lines": 153,
-    "code_percent": 87.23,
-    "level": 4
-  },
-  {
     "name": "robin-root/infra/mid/src",
     "files": 6,
     "physical_lines": 1422,
     "code_lines": 1043,
     "removed_lines": 379,
     "code_percent": 73.35,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/cast",
-    "files": 7,
-    "physical_lines": 1170,
-    "code_lines": 1042,
-    "removed_lines": 128,
-    "code_percent": 89.06,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/cast",
-    "files": 7,
-    "physical_lines": 1170,
-    "code_lines": 1042,
-    "removed_lines": 128,
-    "code_percent": 89.06,
     "level": 4
   },
   {
@@ -8541,33 +6030,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_111/crypto/poly1305",
-    "files": 6,
-    "physical_lines": 1533,
-    "code_lines": 1012,
-    "removed_lines": 521,
-    "code_percent": 66.01,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/poly1305",
-    "files": 6,
-    "physical_lines": 1533,
-    "code_lines": 1012,
-    "removed_lines": 521,
-    "code_percent": 66.01,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/cast",
-    "files": 7,
-    "physical_lines": 1153,
-    "code_lines": 1006,
-    "removed_lines": 147,
-    "code_percent": 87.25,
-    "level": 4
-  },
-  {
     "name": "Xpix/code-sign/cryptolib",
     "files": 13,
     "physical_lines": 1570,
@@ -8584,105 +6046,6 @@
     "removed_lines": 1210,
     "code_percent": 45.25,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/aria",
-    "files": 1,
-    "physical_lines": 1212,
-    "code_lines": 992,
-    "removed_lines": 220,
-    "code_percent": 81.85,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/aria",
-    "files": 1,
-    "physical_lines": 1212,
-    "code_lines": 992,
-    "removed_lines": 220,
-    "code_percent": 81.85,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/aria",
-    "files": 1,
-    "physical_lines": 1212,
-    "code_lines": 992,
-    "removed_lines": 220,
-    "code_percent": 81.85,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/aria",
-    "files": 1,
-    "physical_lines": 1212,
-    "code_lines": 992,
-    "removed_lines": 220,
-    "code_percent": 81.85,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/sm2",
-    "files": 4,
-    "physical_lines": 1265,
-    "code_lines": 991,
-    "removed_lines": 274,
-    "code_percent": 78.34,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/sm2",
-    "files": 4,
-    "physical_lines": 1265,
-    "code_lines": 991,
-    "removed_lines": 274,
-    "code_percent": 78.34,
-    "level": 4
-  },
-  {
-    "name": "Xpix/cloud_cli_proxy",
-    "files": 4,
-    "physical_lines": 1177,
-    "code_lines": 988,
-    "removed_lines": 189,
-    "code_percent": 83.94,
-    "level": 2
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/bf",
-    "files": 8,
-    "physical_lines": 1150,
-    "code_lines": 987,
-    "removed_lines": 163,
-    "code_percent": 85.83,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/bf",
-    "files": 8,
-    "physical_lines": 1150,
-    "code_lines": 987,
-    "removed_lines": 163,
-    "code_percent": 85.83,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/bf",
-    "files": 8,
-    "physical_lines": 1122,
-    "code_lines": 984,
-    "removed_lines": 138,
-    "code_percent": 87.7,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/bf",
-    "files": 8,
-    "physical_lines": 1122,
-    "code_lines": 984,
-    "removed_lines": 138,
-    "code_percent": 87.7,
-    "level": 4
   },
   {
     "name": "infrastructure/telemetry",
@@ -8709,15 +6072,6 @@
     "code_lines": 961,
     "removed_lines": 219,
     "code_percent": 81.44,
-    "level": 2
-  },
-  {
-    "name": "inspection/avc_rewrite",
-    "files": 13,
-    "physical_lines": 1412,
-    "code_lines": 961,
-    "removed_lines": 451,
-    "code_percent": 68.06,
     "level": 2
   },
   {
@@ -8766,33 +6120,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_111/include/internal",
-    "files": 20,
-    "physical_lines": 1756,
-    "code_lines": 922,
-    "removed_lines": 834,
-    "code_percent": 52.51,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/include/internal",
-    "files": 20,
-    "physical_lines": 1756,
-    "code_lines": 922,
-    "removed_lines": 834,
-    "code_percent": 52.51,
-    "level": 4
-  },
-  {
-    "name": "Xpix/cloud_cli_proxy/protos",
-    "files": 2,
-    "physical_lines": 1032,
-    "code_lines": 918,
-    "removed_lines": 114,
-    "code_percent": 88.95,
-    "level": 3
-  },
-  {
     "name": "robin-root/infra/cp_sync",
     "files": 5,
     "physical_lines": 1272,
@@ -8809,24 +6136,6 @@
     "removed_lines": 617,
     "code_percent": 59.62,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/err",
-    "files": 3,
-    "physical_lines": 1180,
-    "code_lines": 911,
-    "removed_lines": 269,
-    "code_percent": 77.2,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/err",
-    "files": 3,
-    "physical_lines": 1180,
-    "code_lines": 911,
-    "removed_lines": 269,
-    "code_percent": 77.2,
-    "level": 4
   },
   {
     "name": "Xpix/pager",
@@ -8892,24 +6201,6 @@
     "level": 3
   },
   {
-    "name": "inspection/cscanners/tests",
-    "files": 11,
-    "physical_lines": 1097,
-    "code_lines": 886,
-    "removed_lines": 211,
-    "code_percent": 80.77,
-    "level": 3
-  },
-  {
-    "name": "inspection/cscanners/tests/unittests",
-    "files": 11,
-    "physical_lines": 1097,
-    "code_lines": 886,
-    "removed_lines": 211,
-    "code_percent": 80.77,
-    "level": 4
-  },
-  {
     "name": "ccs/chm/configs",
     "files": 10,
     "physical_lines": 1205,
@@ -8928,15 +6219,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/octeon-sdk/OCTEON-SDK/simulator",
-    "files": 3,
-    "physical_lines": 1341,
-    "code_lines": 875,
-    "removed_lines": 466,
-    "code_percent": 65.25,
-    "level": 4
-  },
-  {
     "name": "Xpix/acvp/proxy",
     "files": 5,
     "physical_lines": 1141,
@@ -8952,15 +6234,6 @@
     "code_lines": 874,
     "removed_lines": 315,
     "code_percent": 73.51,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/async",
-    "files": 10,
-    "physical_lines": 1261,
-    "code_lines": 873,
-    "removed_lines": 388,
-    "code_percent": 69.23,
     "level": 4
   },
   {
@@ -9007,42 +6280,6 @@
     "removed_lines": 558,
     "code_percent": 60.62,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/whrlpool",
-    "files": 3,
-    "physical_lines": 1081,
-    "code_lines": 852,
-    "removed_lines": 229,
-    "code_percent": 78.82,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/whrlpool",
-    "files": 3,
-    "physical_lines": 1081,
-    "code_lines": 852,
-    "removed_lines": 229,
-    "code_percent": 78.82,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/whrlpool",
-    "files": 3,
-    "physical_lines": 1069,
-    "code_lines": 850,
-    "removed_lines": 219,
-    "code_percent": 79.51,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/whrlpool",
-    "files": 3,
-    "physical_lines": 1069,
-    "code_lines": 850,
-    "removed_lines": 219,
-    "code_percent": 79.51,
-    "level": 4
   },
   {
     "name": "robin-root/infra/cp_sync/src",
@@ -9135,24 +6372,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_30/crypto/sm2",
-    "files": 4,
-    "physical_lines": 1054,
-    "code_lines": 812,
-    "removed_lines": 242,
-    "code_percent": 77.04,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/sm2",
-    "files": 4,
-    "physical_lines": 1051,
-    "code_lines": 812,
-    "removed_lines": 239,
-    "code_percent": 77.26,
-    "level": 4
-  },
-  {
     "name": "Xpix/ucode/util",
     "files": 1,
     "physical_lines": 1550,
@@ -9187,24 +6406,6 @@
     "removed_lines": 272,
     "code_percent": 74.74,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/poly1305",
-    "files": 4,
-    "physical_lines": 1235,
-    "code_lines": 805,
-    "removed_lines": 430,
-    "code_percent": 65.18,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/poly1305",
-    "files": 4,
-    "physical_lines": 1235,
-    "code_lines": 805,
-    "removed_lines": 430,
-    "code_percent": 65.18,
-    "level": 4
   },
   {
     "name": "data-plane/np/soft-np/capture",
@@ -9252,24 +6453,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_33/crypto/thread",
-    "files": 6,
-    "physical_lines": 1276,
-    "code_lines": 793,
-    "removed_lines": 483,
-    "code_percent": 62.15,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/async",
-    "files": 10,
-    "physical_lines": 1158,
-    "code_lines": 792,
-    "removed_lines": 366,
-    "code_percent": 68.39,
-    "level": 4
-  },
-  {
     "name": "ccs/ccm_lib/raw",
     "files": 5,
     "physical_lines": 1108,
@@ -9277,24 +6460,6 @@
     "removed_lines": 319,
     "code_percent": 71.21,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/srp",
-    "files": 2,
-    "physical_lines": 1069,
-    "code_lines": 785,
-    "removed_lines": 284,
-    "code_percent": 73.43,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/srp",
-    "files": 2,
-    "physical_lines": 1069,
-    "code_lines": 785,
-    "removed_lines": 284,
-    "code_percent": 73.43,
-    "level": 4
   },
   {
     "name": "robin-root/infra/crashinfo",
@@ -9312,15 +6477,6 @@
     "code_lines": 782,
     "removed_lines": 411,
     "code_percent": 65.55,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/asa_ext/platform_provided",
-    "files": 8,
-    "physical_lines": 1149,
-    "code_lines": 774,
-    "removed_lines": 375,
-    "code_percent": 67.36,
     "level": 4
   },
   {
@@ -9441,69 +6597,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_111/crypto/async",
-    "files": 10,
-    "physical_lines": 1052,
-    "code_lines": 725,
-    "removed_lines": 327,
-    "code_percent": 68.92,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/asa_ext/platform_provided",
-    "files": 8,
-    "physical_lines": 1093,
-    "code_lines": 725,
-    "removed_lines": 368,
-    "code_percent": 66.33,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/async",
-    "files": 10,
-    "physical_lines": 1052,
-    "code_lines": 725,
-    "removed_lines": 327,
-    "code_percent": 68.92,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/asa_ext/platform_provided",
-    "files": 8,
-    "physical_lines": 1088,
-    "code_lines": 721,
-    "removed_lines": 367,
-    "code_percent": 66.27,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/asa_ext/platform_provided",
-    "files": 8,
-    "physical_lines": 1088,
-    "code_lines": 721,
-    "removed_lines": 367,
-    "code_percent": 66.27,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/crmf",
-    "files": 5,
-    "physical_lines": 1487,
-    "code_lines": 718,
-    "removed_lines": 769,
-    "code_percent": 48.29,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/crmf",
-    "files": 5,
-    "physical_lines": 1487,
-    "code_lines": 718,
-    "removed_lines": 769,
-    "code_percent": 48.29,
-    "level": 4
-  },
-  {
     "name": "Xpix/sfr-test",
     "files": 1,
     "physical_lines": 894,
@@ -9529,51 +6622,6 @@
     "removed_lines": 361,
     "code_percent": 65.78,
     "level": 3
-  },
-  {
-    "name": "pylib/pylib/ssl",
-    "files": 6,
-    "physical_lines": 982,
-    "code_lines": 692,
-    "removed_lines": 290,
-    "code_percent": 70.47,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/cssl_shim",
-    "files": 1,
-    "physical_lines": 968,
-    "code_lines": 692,
-    "removed_lines": 276,
-    "code_percent": 71.49,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/cssl_shim",
-    "files": 1,
-    "physical_lines": 968,
-    "code_lines": 692,
-    "removed_lines": 276,
-    "code_percent": 71.49,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/cssl_shim",
-    "files": 1,
-    "physical_lines": 968,
-    "code_lines": 692,
-    "removed_lines": 276,
-    "code_percent": 71.49,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/cssl_shim",
-    "files": 1,
-    "physical_lines": 968,
-    "code_lines": 692,
-    "removed_lines": 276,
-    "code_percent": 71.49,
-    "level": 4
   },
   {
     "name": "management",
@@ -9648,24 +6696,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_30/crypto/ripemd",
-    "files": 4,
-    "physical_lines": 759,
-    "code_lines": 660,
-    "removed_lines": 99,
-    "code_percent": 86.96,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/ripemd",
-    "files": 4,
-    "physical_lines": 759,
-    "code_lines": 660,
-    "removed_lines": 99,
-    "code_percent": 86.96,
-    "level": 4
-  },
-  {
     "name": "ccs/chm/ipc",
     "files": 4,
     "physical_lines": 858,
@@ -9675,24 +6705,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_111/crypto/ripemd",
-    "files": 4,
-    "physical_lines": 747,
-    "code_lines": 658,
-    "removed_lines": 89,
-    "code_percent": 88.09,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/ripemd",
-    "files": 4,
-    "physical_lines": 747,
-    "code_lines": 658,
-    "removed_lines": 89,
-    "code_percent": 88.09,
-    "level": 4
-  },
-  {
     "name": "infrastructure/dnsproxy",
     "files": 1,
     "physical_lines": 1098,
@@ -9700,33 +6712,6 @@
     "removed_lines": 451,
     "code_percent": 58.93,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/comp",
-    "files": 4,
-    "physical_lines": 809,
-    "code_lines": 641,
-    "removed_lines": 168,
-    "code_percent": 79.23,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/comp",
-    "files": 4,
-    "physical_lines": 809,
-    "code_lines": 641,
-    "removed_lines": 168,
-    "code_percent": 79.23,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/comp",
-    "files": 4,
-    "physical_lines": 809,
-    "code_lines": 640,
-    "removed_lines": 169,
-    "code_percent": 79.11,
-    "level": 4
   },
   {
     "name": "ccs/ccm_lib/ccm_n5_engine_lib/ring",
@@ -9753,42 +6738,6 @@
     "code_lines": 636,
     "removed_lines": 437,
     "code_percent": 59.27,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/seed",
-    "files": 6,
-    "physical_lines": 813,
-    "code_lines": 635,
-    "removed_lines": 178,
-    "code_percent": 78.11,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/seed",
-    "files": 6,
-    "physical_lines": 813,
-    "code_lines": 635,
-    "removed_lines": 178,
-    "code_percent": 78.11,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/seed",
-    "files": 6,
-    "physical_lines": 784,
-    "code_lines": 631,
-    "removed_lines": 153,
-    "code_percent": 80.48,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/seed",
-    "files": 6,
-    "physical_lines": 784,
-    "code_lines": 631,
-    "removed_lines": 153,
-    "code_percent": 80.48,
     "level": 4
   },
   {
@@ -9909,24 +6858,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_111/crypto/blake2",
-    "files": 6,
-    "physical_lines": 879,
-    "code_lines": 588,
-    "removed_lines": 291,
-    "code_percent": 66.89,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/blake2",
-    "files": 6,
-    "physical_lines": 879,
-    "code_lines": 588,
-    "removed_lines": 291,
-    "code_percent": 66.89,
-    "level": 4
-  },
-  {
     "name": "Xpix/routing/rtmgr",
     "files": 63,
     "physical_lines": 2401,
@@ -9981,24 +6912,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_111/crypto/hmac",
-    "files": 4,
-    "physical_lines": 710,
-    "code_lines": 551,
-    "removed_lines": 159,
-    "code_percent": 77.61,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/hmac",
-    "files": 4,
-    "physical_lines": 710,
-    "code_lines": 551,
-    "removed_lines": 159,
-    "code_percent": 77.61,
-    "level": 4
-  },
-  {
     "name": "Xpix/imb",
     "files": 6,
     "physical_lines": 849,
@@ -10008,39 +6921,12 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_30/crypto/rc2",
-    "files": 7,
-    "physical_lines": 709,
-    "code_lines": 542,
-    "removed_lines": 167,
-    "code_percent": 76.45,
-    "level": 4
-  },
-  {
     "name": "Xpix/ioscomp_h/routing/clns",
     "files": 10,
     "physical_lines": 2430,
     "code_lines": 540,
     "removed_lines": 1890,
     "code_percent": 22.22,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/rc2",
-    "files": 7,
-    "physical_lines": 682,
-    "code_lines": 539,
-    "removed_lines": 143,
-    "code_percent": 79.03,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/rc2",
-    "files": 7,
-    "physical_lines": 682,
-    "code_lines": 539,
-    "removed_lines": 143,
-    "code_percent": 79.03,
     "level": 4
   },
   {
@@ -10179,24 +7065,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_30/crypto/camellia",
-    "files": 8,
-    "physical_lines": 754,
-    "code_lines": 500,
-    "removed_lines": 254,
-    "code_percent": 66.31,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/camellia",
-    "files": 8,
-    "physical_lines": 754,
-    "code_lines": 500,
-    "removed_lines": 254,
-    "code_percent": 66.31,
-    "level": 4
-  },
-  {
     "name": "infrastructure/ndp",
     "files": 7,
     "physical_lines": 801,
@@ -10204,24 +7072,6 @@
     "removed_lines": 303,
     "code_percent": 62.17,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/camellia",
-    "files": 8,
-    "physical_lines": 714,
-    "code_lines": 495,
-    "removed_lines": 219,
-    "code_percent": 69.33,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/camellia",
-    "files": 8,
-    "physical_lines": 714,
-    "code_lines": 495,
-    "removed_lines": 219,
-    "code_percent": 69.33,
-    "level": 4
   },
   {
     "name": "ios_comp/eigrp_os/include",
@@ -10242,24 +7092,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_33/crypto/rc2",
-    "files": 7,
-    "physical_lines": 643,
-    "code_lines": 482,
-    "removed_lines": 161,
-    "code_percent": 74.96,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/rc5",
-    "files": 6,
-    "physical_lines": 609,
-    "code_lines": 479,
-    "removed_lines": 130,
-    "code_percent": 78.65,
-    "level": 4
-  },
-  {
     "name": "Xpix/ssession",
     "files": 2,
     "physical_lines": 820,
@@ -10275,24 +7107,6 @@
     "code_lines": 472,
     "removed_lines": 209,
     "code_percent": 69.31,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/rc5",
-    "files": 6,
-    "physical_lines": 574,
-    "code_lines": 471,
-    "removed_lines": 103,
-    "code_percent": 82.06,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/rc5",
-    "files": 6,
-    "physical_lines": 574,
-    "code_lines": 471,
-    "removed_lines": 103,
-    "code_percent": 82.06,
     "level": 4
   },
   {
@@ -10347,15 +7161,6 @@
     "code_lines": 454,
     "removed_lines": 407,
     "code_percent": 52.73,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/lhash",
-    "files": 3,
-    "physical_lines": 606,
-    "code_lines": 452,
-    "removed_lines": 154,
-    "code_percent": 74.59,
     "level": 4
   },
   {
@@ -10467,24 +7272,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_111/crypto/siphash",
-    "files": 4,
-    "physical_lines": 611,
-    "code_lines": 427,
-    "removed_lines": 184,
-    "code_percent": 69.89,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/siphash",
-    "files": 4,
-    "physical_lines": 611,
-    "code_lines": 427,
-    "removed_lines": 184,
-    "code_percent": 69.89,
-    "level": 4
-  },
-  {
     "name": "ccs/ccs_lib/transport",
     "files": 6,
     "physical_lines": 622,
@@ -10492,51 +7279,6 @@
     "removed_lines": 197,
     "code_percent": 68.33,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/lhash",
-    "files": 3,
-    "physical_lines": 556,
-    "code_lines": 425,
-    "removed_lines": 131,
-    "code_percent": 76.44,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/lhash",
-    "files": 3,
-    "physical_lines": 556,
-    "code_lines": 425,
-    "removed_lines": 131,
-    "code_percent": 76.44,
-    "level": 4
-  },
-  {
-    "name": "inspection/cscanners/csas",
-    "files": 3,
-    "physical_lines": 1741,
-    "code_lines": 424,
-    "removed_lines": 1317,
-    "code_percent": 24.35,
-    "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/rc5",
-    "files": 6,
-    "physical_lines": 548,
-    "code_lines": 424,
-    "removed_lines": 124,
-    "code_percent": 77.37,
-    "level": 4
-  },
-  {
-    "name": "inspection/cscanners/csas/include",
-    "files": 3,
-    "physical_lines": 1741,
-    "code_lines": 424,
-    "removed_lines": 1317,
-    "code_percent": 24.35,
-    "level": 4
   },
   {
     "name": "ccs/chw_lib/api",
@@ -10557,66 +7299,12 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_30/crypto/idea",
-    "files": 6,
-    "physical_lines": 550,
-    "code_lines": 415,
-    "removed_lines": 135,
-    "code_percent": 75.45,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/idea",
-    "files": 6,
-    "physical_lines": 550,
-    "code_lines": 415,
-    "removed_lines": 135,
-    "code_percent": 75.45,
-    "level": 4
-  },
-  {
     "name": "ccs/ccm_lib/ccm_engine_lib/utils",
     "files": 5,
     "physical_lines": 528,
     "code_lines": 413,
     "removed_lines": 115,
     "code_percent": 78.22,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/cmac",
-    "files": 3,
-    "physical_lines": 540,
-    "code_lines": 407,
-    "removed_lines": 133,
-    "code_percent": 75.37,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/cmac",
-    "files": 3,
-    "physical_lines": 540,
-    "code_lines": 407,
-    "removed_lines": 133,
-    "code_percent": 75.37,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/idea",
-    "files": 6,
-    "physical_lines": 507,
-    "code_lines": 404,
-    "removed_lines": 103,
-    "code_percent": 79.68,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/idea",
-    "files": 6,
-    "physical_lines": 507,
-    "code_lines": 404,
-    "removed_lines": 103,
-    "code_percent": 79.68,
     "level": 4
   },
   {
@@ -10627,15 +7315,6 @@
     "removed_lines": 1297,
     "code_percent": 23.66,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/lhash",
-    "files": 3,
-    "physical_lines": 535,
-    "code_lines": 402,
-    "removed_lines": 133,
-    "code_percent": 75.14,
-    "level": 4
   },
   {
     "name": "Xpix/routing/v4static",
@@ -10764,15 +7443,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_33/crypto/ess",
-    "files": 3,
-    "physical_lines": 474,
-    "code_lines": 381,
-    "removed_lines": 93,
-    "code_percent": 80.38,
-    "level": 4
-  },
-  {
     "name": "infrastructure/regex/tests",
     "files": 1,
     "physical_lines": 533,
@@ -10797,15 +7467,6 @@
     "code_lines": 376,
     "removed_lines": 241,
     "code_percent": 60.94,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/md5",
-    "files": 4,
-    "physical_lines": 501,
-    "code_lines": 375,
-    "removed_lines": 126,
-    "code_percent": 74.85,
     "level": 4
   },
   {
@@ -10836,39 +7497,12 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_111/crypto/md5",
-    "files": 4,
-    "physical_lines": 495,
-    "code_lines": 371,
-    "removed_lines": 124,
-    "code_percent": 74.95,
-    "level": 4
-  },
-  {
     "name": "ccs/ccm_lib/ccm_n3_engine_lib/ring",
     "files": 5,
     "physical_lines": 535,
     "code_lines": 370,
     "removed_lines": 165,
     "code_percent": 69.16,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/stack",
-    "files": 1,
-    "physical_lines": 491,
-    "code_lines": 369,
-    "removed_lines": 122,
-    "code_percent": 75.15,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/stack",
-    "files": 1,
-    "physical_lines": 478,
-    "code_lines": 361,
-    "removed_lines": 117,
-    "code_percent": 75.52,
     "level": 4
   },
   {
@@ -10989,15 +7623,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_30/crypto/ess",
-    "files": 3,
-    "physical_lines": 421,
-    "code_lines": 328,
-    "removed_lines": 93,
-    "code_percent": 77.91,
-    "level": 4
-  },
-  {
     "name": "ccs/ccm_lib/ccm_engine_lib/include",
     "files": 6,
     "physical_lines": 542,
@@ -11014,15 +7639,6 @@
     "removed_lines": 190,
     "code_percent": 63.25,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/sm4",
-    "files": 1,
-    "physical_lines": 379,
-    "code_lines": 323,
-    "removed_lines": 56,
-    "code_percent": 85.22,
-    "level": 4
   },
   {
     "name": "Xpix/platform/asa/linux",
@@ -11052,24 +7668,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_111/crypto/stack",
-    "files": 1,
-    "physical_lines": 413,
-    "code_lines": 303,
-    "removed_lines": 110,
-    "code_percent": 73.37,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/stack",
-    "files": 1,
-    "physical_lines": 413,
-    "code_lines": 303,
-    "removed_lines": 110,
-    "code_percent": 73.37,
-    "level": 4
-  },
-  {
     "name": "service/heimdall/shrapnel",
     "files": 4,
     "physical_lines": 433,
@@ -11077,15 +7675,6 @@
     "removed_lines": 131,
     "code_percent": 69.75,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/ciscossl_oqs/zephyr",
-    "files": 2,
-    "physical_lines": 403,
-    "code_lines": 302,
-    "removed_lines": 101,
-    "code_percent": 74.94,
-    "level": 4
   },
   {
     "name": "Xpix/npcp_lib/src/gphdd",
@@ -11113,15 +7702,6 @@
     "removed_lines": 243,
     "code_percent": 55.17,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/sm3",
-    "files": 4,
-    "physical_lines": 374,
-    "code_lines": 299,
-    "removed_lines": 75,
-    "code_percent": 79.95,
-    "level": 4
   },
   {
     "name": "Xpix/routing/rib/ribv4",
@@ -11160,15 +7740,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_33/crypto/md5",
-    "files": 4,
-    "physical_lines": 413,
-    "code_lines": 290,
-    "removed_lines": 123,
-    "code_percent": 70.22,
-    "level": 4
-  },
-  {
     "name": "Xpix/odiags",
     "files": 7,
     "physical_lines": 438,
@@ -11176,15 +7747,6 @@
     "removed_lines": 150,
     "code_percent": 65.75,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/md5",
-    "files": 4,
-    "physical_lines": 411,
-    "code_lines": 288,
-    "removed_lines": 123,
-    "code_percent": 70.07,
-    "level": 4
   },
   {
     "name": "ccs/ccm_lib/ccm_sw_engine_lib/sub_op",
@@ -11205,33 +7767,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_111/crypto/txt_db",
-    "files": 1,
-    "physical_lines": 315,
-    "code_lines": 281,
-    "removed_lines": 34,
-    "code_percent": 89.21,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/txt_db",
-    "files": 1,
-    "physical_lines": 315,
-    "code_lines": 281,
-    "removed_lines": 34,
-    "code_percent": 89.21,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/txt_db",
-    "files": 1,
-    "physical_lines": 315,
-    "code_lines": 281,
-    "removed_lines": 34,
-    "code_percent": 89.21,
-    "level": 4
-  },
-  {
     "name": "Xpix/rest-api/process",
     "files": 4,
     "physical_lines": 485,
@@ -11239,15 +7774,6 @@
     "removed_lines": 205,
     "code_percent": 57.73,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/txt_db",
-    "files": 1,
-    "physical_lines": 314,
-    "code_lines": 280,
-    "removed_lines": 34,
-    "code_percent": 89.17,
-    "level": 4
   },
   {
     "name": "data-plane/np/soft-np/vm",
@@ -11265,24 +7791,6 @@
     "code_lines": 266,
     "removed_lines": 133,
     "code_percent": 66.67,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/sm3",
-    "files": 3,
-    "physical_lines": 327,
-    "code_lines": 263,
-    "removed_lines": 64,
-    "code_percent": 80.43,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/sm3",
-    "files": 3,
-    "physical_lines": 327,
-    "code_lines": 263,
-    "removed_lines": 64,
-    "code_percent": 80.43,
     "level": 4
   },
   {
@@ -11320,15 +7828,6 @@
     "removed_lines": 137,
     "code_percent": 65.58,
     "level": 3
-  },
-  {
-    "name": "ap/sas/third_party/magic",
-    "files": 2,
-    "physical_lines": 397,
-    "code_lines": 258,
-    "removed_lines": 139,
-    "code_percent": 64.99,
-    "level": 4
   },
   {
     "name": "Xpix/ipsec/crypto_engine",
@@ -11383,15 +7882,6 @@
     "removed_lines": 70,
     "code_percent": 77.85,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/sm3",
-    "files": 3,
-    "physical_lines": 306,
-    "code_lines": 246,
-    "removed_lines": 60,
-    "code_percent": 80.39,
-    "level": 4
   },
   {
     "name": "Xpix/unicorn/test-win/BugForeman",
@@ -11565,24 +8055,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_30/crypto/hmac",
-    "files": 2,
-    "physical_lines": 273,
-    "code_lines": 215,
-    "removed_lines": 58,
-    "code_percent": 78.75,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/hmac",
-    "files": 2,
-    "physical_lines": 273,
-    "code_lines": 215,
-    "removed_lines": 58,
-    "code_percent": 78.75,
-    "level": 4
-  },
-  {
     "name": "service/smart_agent/include",
     "files": 5,
     "physical_lines": 480,
@@ -11608,15 +8080,6 @@
     "removed_lines": 511,
     "code_percent": 28.93,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/cmac",
-    "files": 1,
-    "physical_lines": 278,
-    "code_lines": 208,
-    "removed_lines": 70,
-    "code_percent": 74.82,
-    "level": 4
   },
   {
     "name": "Xpix/unicorn/test-lnx/cli",
@@ -11700,42 +8163,6 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_111/crypto/md4",
-    "files": 3,
-    "physical_lines": 257,
-    "code_lines": 193,
-    "removed_lines": 64,
-    "code_percent": 75.1,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/md4",
-    "files": 3,
-    "physical_lines": 257,
-    "code_lines": 193,
-    "removed_lines": 64,
-    "code_percent": 75.1,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/md4",
-    "files": 3,
-    "physical_lines": 266,
-    "code_lines": 193,
-    "removed_lines": 73,
-    "code_percent": 72.56,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/md4",
-    "files": 3,
-    "physical_lines": 266,
-    "code_lines": 193,
-    "removed_lines": 73,
-    "code_percent": 72.56,
-    "level": 4
-  },
-  {
     "name": "Xpix/unicorn/contrib/lua-5.0.2",
     "files": 1,
     "physical_lines": 228,
@@ -11763,15 +8190,6 @@
     "level": 3
   },
   {
-    "name": "inspection/pde",
-    "files": 5,
-    "physical_lines": 246,
-    "code_lines": 190,
-    "removed_lines": 56,
-    "code_percent": 77.24,
-    "level": 2
-  },
-  {
     "name": "Xpix/vdc",
     "files": 4,
     "physical_lines": 345,
@@ -11787,24 +8205,6 @@
     "code_lines": 187,
     "removed_lines": 60,
     "code_percent": 75.71,
-    "level": 4
-  },
-  {
-    "name": "pylib/include",
-    "files": 1,
-    "physical_lines": 305,
-    "code_lines": 185,
-    "removed_lines": 120,
-    "code_percent": 60.66,
-    "level": 2
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/cmac",
-    "files": 1,
-    "physical_lines": 249,
-    "code_lines": 184,
-    "removed_lines": 65,
-    "code_percent": 73.9,
     "level": 4
   },
   {
@@ -11835,33 +8235,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_111/crypto/sm4",
-    "files": 1,
-    "physical_lines": 233,
-    "code_lines": 182,
-    "removed_lines": 51,
-    "code_percent": 78.11,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/sm4",
-    "files": 1,
-    "physical_lines": 233,
-    "code_lines": 182,
-    "removed_lines": 51,
-    "code_percent": 78.11,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/sm4",
-    "files": 1,
-    "physical_lines": 233,
-    "code_lines": 182,
-    "removed_lines": 51,
-    "code_percent": 78.11,
-    "level": 4
-  },
-  {
     "name": "infrastructure/lru-cache/tests/unittests",
     "files": 2,
     "physical_lines": 238,
@@ -11886,24 +8259,6 @@
     "code_lines": 176,
     "removed_lines": 268,
     "code_percent": 39.64,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/siphash",
-    "files": 1,
-    "physical_lines": 255,
-    "code_lines": 176,
-    "removed_lines": 79,
-    "code_percent": 69.02,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/siphash",
-    "files": 1,
-    "physical_lines": 255,
-    "code_lines": 176,
-    "removed_lines": 79,
-    "code_percent": 69.02,
     "level": 4
   },
   {
@@ -11970,48 +8325,12 @@
     "level": 2
   },
   {
-    "name": "Xpix/libssl_30/crypto/md2",
-    "files": 2,
-    "physical_lines": 232,
-    "code_lines": 168,
-    "removed_lines": 64,
-    "code_percent": 72.41,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/md2",
-    "files": 2,
-    "physical_lines": 232,
-    "code_lines": 168,
-    "removed_lines": 64,
-    "code_percent": 72.41,
-    "level": 4
-  },
-  {
     "name": "infrastructure/telemetry/lib/tests",
     "files": 4,
     "physical_lines": 232,
     "code_lines": 167,
     "removed_lines": 65,
     "code_percent": 71.98,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/md2",
-    "files": 2,
-    "physical_lines": 220,
-    "code_lines": 166,
-    "removed_lines": 54,
-    "code_percent": 75.45,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/md2",
-    "files": 2,
-    "physical_lines": 220,
-    "code_lines": 166,
-    "removed_lines": 54,
-    "code_percent": 75.45,
     "level": 4
   },
   {
@@ -12040,15 +8359,6 @@
     "removed_lines": 122,
     "code_percent": 57.04,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/chacha",
-    "files": 3,
-    "physical_lines": 252,
-    "code_lines": 162,
-    "removed_lines": 90,
-    "code_percent": 64.29,
-    "level": 4
   },
   {
     "name": "robin-root/infra/services",
@@ -12105,24 +8415,6 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_111/crypto/buffer",
-    "files": 2,
-    "physical_lines": 203,
-    "code_lines": 157,
-    "removed_lines": 46,
-    "code_percent": 77.34,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/buffer",
-    "files": 2,
-    "physical_lines": 203,
-    "code_lines": 157,
-    "removed_lines": 46,
-    "code_percent": 77.34,
-    "level": 4
-  },
-  {
     "name": "infrastructure/ndp/tests",
     "files": 2,
     "physical_lines": 235,
@@ -12141,39 +8433,12 @@
     "level": 4
   },
   {
-    "name": "inspection/avc_rewrite/tests",
-    "files": 2,
-    "physical_lines": 200,
-    "code_lines": 152,
-    "removed_lines": 48,
-    "code_percent": 76.0,
-    "level": 3
-  },
-  {
-    "name": "inspection/avc_rewrite/tests/unittests",
-    "files": 2,
-    "physical_lines": 200,
-    "code_lines": 152,
-    "removed_lines": 48,
-    "code_percent": 76.0,
-    "level": 4
-  },
-  {
     "name": "ios_comp/eigrp/ipv6/inc",
     "files": 2,
     "physical_lines": 258,
     "code_lines": 151,
     "removed_lines": 107,
     "code_percent": 58.53,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/buffer",
-    "files": 2,
-    "physical_lines": 195,
-    "code_lines": 150,
-    "removed_lines": 45,
-    "code_percent": 76.92,
     "level": 4
   },
   {
@@ -12193,15 +8458,6 @@
     "removed_lines": 109,
     "code_percent": 57.59,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/buffer",
-    "files": 2,
-    "physical_lines": 191,
-    "code_lines": 146,
-    "removed_lines": 45,
-    "code_percent": 76.44,
-    "level": 4
   },
   {
     "name": "Xpix/lb",
@@ -12274,15 +8530,6 @@
     "removed_lines": 92,
     "code_percent": 59.47,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/chacha",
-    "files": 2,
-    "physical_lines": 185,
-    "code_lines": 135,
-    "removed_lines": 50,
-    "code_percent": 72.97,
-    "level": 4
   },
   {
     "name": "ios_comp/eigrp/ios/inc",
@@ -12420,24 +8667,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_30/crypto/x509v3",
-    "files": 3,
-    "physical_lines": 171,
-    "code_lines": 124,
-    "removed_lines": 47,
-    "code_percent": 72.51,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/x509v3",
-    "files": 3,
-    "physical_lines": 171,
-    "code_lines": 124,
-    "removed_lines": 47,
-    "code_percent": 72.51,
-    "level": 4
-  },
-  {
     "name": "ios_comp/eigrp/ipv4/inc",
     "files": 2,
     "physical_lines": 229,
@@ -12454,33 +8683,6 @@
     "removed_lines": 35,
     "code_percent": 77.56,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/mdc2",
-    "files": 2,
-    "physical_lines": 165,
-    "code_lines": 120,
-    "removed_lines": 45,
-    "code_percent": 72.73,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/ciscossl_oqs/cpp",
-    "files": 1,
-    "physical_lines": 182,
-    "code_lines": 120,
-    "removed_lines": 62,
-    "code_percent": 65.93,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/mdc2",
-    "files": 2,
-    "physical_lines": 165,
-    "code_lines": 120,
-    "removed_lines": 45,
-    "code_percent": 72.73,
-    "level": 4
   },
   {
     "name": "robin-root/factorial/comp-fac",
@@ -12517,24 +8719,6 @@
     "removed_lines": 163,
     "code_percent": 41.99,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/mdc2",
-    "files": 2,
-    "physical_lines": 153,
-    "code_lines": 118,
-    "removed_lines": 35,
-    "code_percent": 77.12,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/mdc2",
-    "files": 2,
-    "physical_lines": 153,
-    "code_lines": 118,
-    "removed_lines": 35,
-    "code_percent": 77.12,
-    "level": 4
   },
   {
     "name": "Xpix/svcmod",
@@ -12600,66 +8784,12 @@
     "level": 3
   },
   {
-    "name": "Xpix/libssl_30/crypto/rc4",
-    "files": 3,
-    "physical_lines": 170,
-    "code_lines": 106,
-    "removed_lines": 64,
-    "code_percent": 62.35,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/rc4",
-    "files": 3,
-    "physical_lines": 170,
-    "code_lines": 106,
-    "removed_lines": 64,
-    "code_percent": 62.35,
-    "level": 4
-  },
-  {
     "name": "Xpix/libacvp/safe_c_stub/include",
     "files": 5,
     "physical_lines": 339,
     "code_lines": 105,
     "removed_lines": 234,
     "code_percent": 30.97,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/rc4",
-    "files": 3,
-    "physical_lines": 159,
-    "code_lines": 105,
-    "removed_lines": 54,
-    "code_percent": 66.04,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/rc4",
-    "files": 3,
-    "physical_lines": 159,
-    "code_lines": 105,
-    "removed_lines": 54,
-    "code_percent": 66.04,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_30/providers/nonfips",
-    "files": 1,
-    "physical_lines": 137,
-    "code_lines": 105,
-    "removed_lines": 32,
-    "code_percent": 76.64,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/providers/nonfips",
-    "files": 1,
-    "physical_lines": 137,
-    "code_lines": 105,
-    "removed_lines": 32,
-    "code_percent": 76.64,
     "level": 4
   },
   {
@@ -12786,33 +8916,6 @@
     "code_lines": 92,
     "removed_lines": 101,
     "code_percent": 47.67,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111/crypto/chacha",
-    "files": 1,
-    "physical_lines": 130,
-    "code_lines": 92,
-    "removed_lines": 38,
-    "code_percent": 70.77,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_111_sp/crypto/chacha",
-    "files": 1,
-    "physical_lines": 130,
-    "code_lines": 92,
-    "removed_lines": 38,
-    "code_percent": 70.77,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/ssl/rio",
-    "files": 1,
-    "physical_lines": 126,
-    "code_lines": 91,
-    "removed_lines": 35,
-    "code_percent": 72.22,
     "level": 4
   },
   {
@@ -13068,15 +9171,6 @@
     "level": 4
   },
   {
-    "name": "Xpix/libssl_33/ciscoqs_provider/examples",
-    "files": 1,
-    "physical_lines": 95,
-    "code_lines": 66,
-    "removed_lines": 29,
-    "code_percent": 69.47,
-    "level": 4
-  },
-  {
     "name": "robin-root/infra/log/include",
     "files": 2,
     "physical_lines": 146,
@@ -13102,15 +9196,6 @@
     "removed_lines": 100,
     "code_percent": 39.02,
     "level": 2
-  },
-  {
-    "name": "Xpix/libssl_33/ciscossl_oqs/.CMake",
-    "files": 1,
-    "physical_lines": 67,
-    "code_lines": 64,
-    "removed_lines": 3,
-    "code_percent": 95.52,
-    "level": 4
   },
   {
     "name": "data-plane/media/vpath_if/linux-kernel",
@@ -13263,15 +9348,6 @@
     "code_lines": 44,
     "removed_lines": 147,
     "code_percent": 23.04,
-    "level": 4
-  },
-  {
-    "name": "Xpix/qdma_drv/kcfpga_access/fargdn",
-    "files": 2,
-    "physical_lines": 134,
-    "code_lines": 43,
-    "removed_lines": 91,
-    "code_percent": 32.09,
     "level": 4
   },
   {
@@ -13822,24 +9898,6 @@
     "removed_lines": 14,
     "code_percent": 36.36,
     "level": 3
-  },
-  {
-    "name": "Xpix/libssl_30/crypto/kdf",
-    "files": 1,
-    "physical_lines": 19,
-    "code_lines": 8,
-    "removed_lines": 11,
-    "code_percent": 42.11,
-    "level": 4
-  },
-  {
-    "name": "Xpix/libssl_33/crypto/kdf",
-    "files": 1,
-    "physical_lines": 19,
-    "code_lines": 8,
-    "removed_lines": 11,
-    "code_percent": 42.11,
-    "level": 4
   },
   {
     "name": "Xpix/livecore/shim",

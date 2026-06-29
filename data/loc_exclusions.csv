@@ -1,4 +1,21 @@
-name,files,physical_lines,code_lines,removed_lines,code_percent
-unittest,1156,388430,265446,122984,68.34
-unit-tests,51,4187,3301,886,78.84
-unit-test,3,865,532,333,61.5
+name,reason,files,physical_lines,code_lines,removed_lines,code_percent
+Xpix/bcm,Third-party SDK (Broadcom),2472,3564123,2649506,914617,74.34
+Xpix/octeon-sdk,Third-party SDK (Marvell/Cavium OCTEON),3345,1901273,1352229,549044,71.12
+Xpix/libssl_33,Third-party crypto (OpenSSL fork),5672,1242187,859867,382320,69.22
+Xpix/linux,Third-party (Linux workspace),1820,1096780,815640,281140,74.37
+Xpix/snmp/NetSNMP,Third-party (Net-SNMP),1767,657781,446178,211603,67.83
+Xpix/libssl_30,Third-party crypto (OpenSSL fork),1677,539708,399532,140176,74.03
+Xpix/libssl_111_sp,Third-party crypto (OpenSSL fork),1214,457224,342046,115178,74.81
+Xpix/libssl_111,Third-party crypto (OpenSSL fork),1249,434833,323357,111476,74.36
+unittest,Unit test code,1146,387764,265162,122602,68.38
+ap,Legacy non-Bazel module (CMake),151,232887,208877,24010,89.69
+Xpix/snmp/SR_old,"Third-party (SNMP Research, legacy)",499,269463,185155,84308,68.71
+Xpix/qdma_drv,Third-party driver (Xilinx QDMA),58,224693,180674,44019,80.41
+Xpix/vitesse_drv,Third-party driver (Vitesse/Microsemi PHY),207,370291,133754,236537,36.12
+inspection,Legacy non-Bazel module (CMake),201,52943,38051,14892,71.87
+ccs/libssl,Third-party crypto (CiscoSSL),24,12713,9441,3272,74.26
+pylib,Legacy non-Bazel module (CMake),19,7904,6069,1835,76.78
+Xpix/data-plane,Audited subtree exclusion,2,2126,1547,579,72.77
+Xpix/cloud_cli_proxy,Audited subtree exclusion,4,1177,988,189,83.94
+unit-test,Unit test code,3,865,532,333,61.5
+unit-tests,Unit test code,3,296,220,76,74.32

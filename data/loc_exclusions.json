@@ -1,19 +1,165 @@
 [
   {
-    "name": "unittest",
-    "files": 1156,
-    "physical_lines": 388430,
-    "code_lines": 265446,
-    "removed_lines": 122984,
-    "code_percent": 68.34
+    "name": "Xpix/bcm",
+    "files": 2472,
+    "physical_lines": 3564123,
+    "code_lines": 2649506,
+    "removed_lines": 914617,
+    "code_percent": 74.34,
+    "reason": "Third-party SDK (Broadcom)"
   },
   {
-    "name": "unit-tests",
-    "files": 51,
-    "physical_lines": 4187,
-    "code_lines": 3301,
-    "removed_lines": 886,
-    "code_percent": 78.84
+    "name": "Xpix/octeon-sdk",
+    "files": 3345,
+    "physical_lines": 1901273,
+    "code_lines": 1352229,
+    "removed_lines": 549044,
+    "code_percent": 71.12,
+    "reason": "Third-party SDK (Marvell/Cavium OCTEON)"
+  },
+  {
+    "name": "Xpix/libssl_33",
+    "files": 5672,
+    "physical_lines": 1242187,
+    "code_lines": 859867,
+    "removed_lines": 382320,
+    "code_percent": 69.22,
+    "reason": "Third-party crypto (OpenSSL fork)"
+  },
+  {
+    "name": "Xpix/linux",
+    "files": 1820,
+    "physical_lines": 1096780,
+    "code_lines": 815640,
+    "removed_lines": 281140,
+    "code_percent": 74.37,
+    "reason": "Third-party (Linux workspace)"
+  },
+  {
+    "name": "Xpix/snmp/NetSNMP",
+    "files": 1767,
+    "physical_lines": 657781,
+    "code_lines": 446178,
+    "removed_lines": 211603,
+    "code_percent": 67.83,
+    "reason": "Third-party (Net-SNMP)"
+  },
+  {
+    "name": "Xpix/libssl_30",
+    "files": 1677,
+    "physical_lines": 539708,
+    "code_lines": 399532,
+    "removed_lines": 140176,
+    "code_percent": 74.03,
+    "reason": "Third-party crypto (OpenSSL fork)"
+  },
+  {
+    "name": "Xpix/libssl_111_sp",
+    "files": 1214,
+    "physical_lines": 457224,
+    "code_lines": 342046,
+    "removed_lines": 115178,
+    "code_percent": 74.81,
+    "reason": "Third-party crypto (OpenSSL fork)"
+  },
+  {
+    "name": "Xpix/libssl_111",
+    "files": 1249,
+    "physical_lines": 434833,
+    "code_lines": 323357,
+    "removed_lines": 111476,
+    "code_percent": 74.36,
+    "reason": "Third-party crypto (OpenSSL fork)"
+  },
+  {
+    "name": "unittest",
+    "files": 1146,
+    "physical_lines": 387764,
+    "code_lines": 265162,
+    "removed_lines": 122602,
+    "code_percent": 68.38,
+    "reason": "Unit test code"
+  },
+  {
+    "name": "ap",
+    "files": 151,
+    "physical_lines": 232887,
+    "code_lines": 208877,
+    "removed_lines": 24010,
+    "code_percent": 89.69,
+    "reason": "Legacy non-Bazel module (CMake)"
+  },
+  {
+    "name": "Xpix/snmp/SR_old",
+    "files": 499,
+    "physical_lines": 269463,
+    "code_lines": 185155,
+    "removed_lines": 84308,
+    "code_percent": 68.71,
+    "reason": "Third-party (SNMP Research, legacy)"
+  },
+  {
+    "name": "Xpix/qdma_drv",
+    "files": 58,
+    "physical_lines": 224693,
+    "code_lines": 180674,
+    "removed_lines": 44019,
+    "code_percent": 80.41,
+    "reason": "Third-party driver (Xilinx QDMA)"
+  },
+  {
+    "name": "Xpix/vitesse_drv",
+    "files": 207,
+    "physical_lines": 370291,
+    "code_lines": 133754,
+    "removed_lines": 236537,
+    "code_percent": 36.12,
+    "reason": "Third-party driver (Vitesse/Microsemi PHY)"
+  },
+  {
+    "name": "inspection",
+    "files": 201,
+    "physical_lines": 52943,
+    "code_lines": 38051,
+    "removed_lines": 14892,
+    "code_percent": 71.87,
+    "reason": "Legacy non-Bazel module (CMake)"
+  },
+  {
+    "name": "ccs/libssl",
+    "files": 24,
+    "physical_lines": 12713,
+    "code_lines": 9441,
+    "removed_lines": 3272,
+    "code_percent": 74.26,
+    "reason": "Third-party crypto (CiscoSSL)"
+  },
+  {
+    "name": "pylib",
+    "files": 19,
+    "physical_lines": 7904,
+    "code_lines": 6069,
+    "removed_lines": 1835,
+    "code_percent": 76.78,
+    "reason": "Legacy non-Bazel module (CMake)"
+  },
+  {
+    "name": "Xpix/data-plane",
+    "files": 2,
+    "physical_lines": 2126,
+    "code_lines": 1547,
+    "removed_lines": 579,
+    "code_percent": 72.77,
+    "reason": "Audited subtree exclusion"
+  },
+  {
+    "name": "Xpix/cloud_cli_proxy",
+    "files": 4,
+    "physical_lines": 1177,
+    "code_lines": 988,
+    "removed_lines": 189,
+    "code_percent": 83.94,
+    "reason": "Audited subtree exclusion"
   },
   {
     "name": "unit-test",
@@ -21,6 +167,16 @@
     "physical_lines": 865,
     "code_lines": 532,
     "removed_lines": 333,
-    "code_percent": 61.5
+    "code_percent": 61.5,
+    "reason": "Unit test code"
+  },
+  {
+    "name": "unit-tests",
+    "files": 3,
+    "physical_lines": 296,
+    "code_lines": 220,
+    "removed_lines": 76,
+    "code_percent": 74.32,
+    "reason": "Unit test code"
   }
 ]

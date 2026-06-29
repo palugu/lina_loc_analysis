@@ -24,19 +24,40 @@
     "bazel-",
     "obj-"
   ],
+  "excluded_paths": [
+    "Xpix/bcm",
+    "Xpix/cloud_cli_proxy",
+    "Xpix/data-plane",
+    "Xpix/devsanity",
+    "Xpix/libssl_111",
+    "Xpix/libssl_111_sp",
+    "Xpix/libssl_30",
+    "Xpix/libssl_33",
+    "Xpix/linux",
+    "Xpix/octeon-sdk",
+    "Xpix/qdma_drv",
+    "Xpix/snmp/NetSNMP",
+    "Xpix/snmp/SR_old",
+    "Xpix/test_script",
+    "Xpix/vitesse_drv",
+    "ap",
+    "ccs/libssl",
+    "inspection",
+    "pylib"
+  ],
   "method": "Raw physical lines plus block-comment-aware code lines excluding blank lines, // comments, and /* */ comments.",
   "totals": {
-    "files": 40482,
-    "physical_lines": 19968152,
-    "code_lines": 13957857,
-    "removed_lines": 6010295,
-    "code_percent": 69.9
+    "files": 20159,
+    "physical_lines": 8904603,
+    "code_lines": 6008311,
+    "removed_lines": 2896292,
+    "code_percent": 67.47
   },
   "excluded_totals": {
-    "files": 1210,
-    "physical_lines": 393482,
-    "code_lines": 269279,
-    "removed_lines": 124203,
-    "code_percent": 68.43
+    "files": 21533,
+    "physical_lines": 11457031,
+    "code_lines": 8218825,
+    "removed_lines": 3238206,
+    "code_percent": 71.74
   }
 }
