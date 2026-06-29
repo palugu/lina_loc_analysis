@@ -1,0 +1,3 @@
+# Python bytecode cache (auto-generated, interpreter/OS-specific)
+__pycache__/
+*.py[cod]
