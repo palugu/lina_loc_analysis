@@ -15,7 +15,6 @@ from pathlib import Path
 OUT_DIR = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LOC_SOURCE_ROOT", OUT_DIR.parent / "101main")).resolve()
 DATA_DIR = OUT_DIR / "data"
-COMPONENT_CONFIG = OUT_DIR / "component_config.json"
 INCLUDED_EXTENSIONS = {".c", ".h", ".cc", ".cpp", ".cxx", ".hh", ".hpp", ".hxx"}
 EXCLUDED_NAMES = {
   ".git",
@@ -132,43 +131,6 @@ def directory_level(name: str) -> int:
     return 0 if name == "." else name.count("/") + 1
 
 
-def normalize_component_path(value: str) -> str:
-  return value.strip().strip("/")
-
-
-def is_under_prefix(relative_path: Path, prefix: str) -> bool:
-  normalized = normalize_component_path(prefix)
-  if not normalized or normalized == ".":
-    return True
-  path_text = relative_path.as_posix()
-  return path_text == normalized or path_text.startswith(f"{normalized}/")
-
-
-def load_component_config() -> list[dict[str, object]]:
-  if not COMPONENT_CONFIG.exists():
-    return []
-  with COMPONENT_CONFIG.open() as handle:
-    payload = json.load(handle)
-  return list(payload.get("components", []))
-
-
-def matches_component(relative_path: Path, component: dict[str, object]) -> bool:
-  include_paths = [str(path) for path in component.get("include_paths", [])]
-  include_patterns = [str(pattern) for pattern in component.get("include_file_patterns", [])]
-  exclude_paths = [str(path) for path in component.get("exclude_paths", [])]
-  exclude_patterns = [str(pattern) for pattern in component.get("exclude_file_patterns", [])]
-
-  included = any(is_under_prefix(relative_path, path) for path in include_paths) or any(
-    relative_path.match(pattern) for pattern in include_patterns
-  )
-  if not included:
-    return False
-  excluded = any(is_under_prefix(relative_path, path) for path in exclude_paths) or any(
-    relative_path.match(pattern) for pattern in exclude_patterns
-  )
-  return not excluded
-
-
 def row_dict(name: str, stats: LocStats, level: int | None = None) -> dict[str, object]:
     row: dict[str, object] = {
         "name": name,
@@ -198,13 +160,11 @@ def write_csv(path: Path, rows: list[dict[str, object]], fieldnames: list[str]) 
         writer.writerows(rows)
 
 
-def build_data() -> tuple[LocStats, dict[str, LocStats], dict[str, LocStats], dict[str, LocStats], dict[str, LocStats], list[dict[str, object]]]:
+def build_data() -> tuple[LocStats, dict[str, LocStats], dict[str, LocStats], dict[str, LocStats]]:
   total = LocStats()
   by_extension: dict[str, LocStats] = defaultdict(LocStats)
   by_directory: dict[str, LocStats] = defaultdict(LocStats)
   by_exclusion: dict[str, LocStats] = defaultdict(LocStats)
-  by_component: dict[str, LocStats] = defaultdict(LocStats)
-  components = load_component_config()
 
   for path in iter_candidate_files():
     stats = count_file(path)
@@ -218,15 +178,11 @@ def build_data() -> tuple[LocStats, dict[str, LocStats], dict[str, LocStats], di
     by_extension[path.suffix].add_stats(stats)
     for directory in directory_chain(relative):
       by_directory[directory].add_stats(stats)
-    for component in components:
-      name = str(component.get("name", "")).strip()
-      if name and matches_component(relative, component):
-        by_component[name].add_stats(stats)
 
-  return total, dict(by_extension), dict(by_directory), dict(by_exclusion), dict(by_component), components
+  return total, dict(by_extension), dict(by_directory), dict(by_exclusion)
 
 
-def make_payload(total: LocStats, by_extension: dict[str, LocStats], by_directory: dict[str, LocStats], by_exclusion: dict[str, LocStats], by_component: dict[str, LocStats], components: list[dict[str, object]]) -> dict[str, object]:
+def make_payload(total: LocStats, by_extension: dict[str, LocStats], by_directory: dict[str, LocStats], by_exclusion: dict[str, LocStats]) -> dict[str, object]:
     extension_rows = [row_dict(name, stats) for name, stats in by_extension.items()]
     extension_rows.sort(key=lambda row: (-int(row["code_lines"]), str(row["name"])))
 
@@ -240,9 +196,6 @@ def make_payload(total: LocStats, by_extension: dict[str, LocStats], by_director
 
     exclusion_rows = [row_dict(name, stats) for name, stats in by_exclusion.items()]
     exclusion_rows.sort(key=lambda row: (-int(row["code_lines"]), str(row["name"])))
-    component_descriptions = {str(component.get("name", "")).strip(): str(component.get("description", "")) for component in components}
-    component_rows = [row_dict(name, stats) | {"description": component_descriptions.get(name, "")} for name, stats in by_component.items()]
-    component_rows.sort(key=lambda row: (-int(row["code_lines"]), str(row["name"])))
     excluded_total = LocStats()
     for stats in by_exclusion.values():
       excluded_total.add_stats(stats)
@@ -254,8 +207,6 @@ def make_payload(total: LocStats, by_extension: dict[str, LocStats], by_director
         "excluded_names": sorted(EXCLUDED_NAMES),
         "excluded_prefixes": list(EXCLUDED_PREFIXES),
         "method": "Raw physical lines plus block-comment-aware code lines excluding blank lines, // comments, and /* */ comments.",
-        "component_config": str(COMPONENT_CONFIG),
-        "components": components,
         "totals": asdict(total) | {
             "removed_lines": total.removed_lines,
             "code_percent": round(total.code_percent, 2),
@@ -271,7 +222,6 @@ def make_payload(total: LocStats, by_extension: dict[str, LocStats], by_director
         "all_directory_rows": all_directory_rows,
         "directory_level_rows": directory_level_rows,
         "exclusion_rows": exclusion_rows,
-        "component_rows": component_rows,
     }
 
 
@@ -282,17 +232,14 @@ def write_data_files(payload: dict[str, object]) -> None:
     all_directory_rows = payload["all_directory_rows"]
     directory_level_rows = payload["directory_level_rows"]
     exclusion_rows = payload["exclusion_rows"]
-    component_rows = payload["component_rows"]
 
     (DATA_DIR / "loc_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     (DATA_DIR / "loc_by_directory.json").write_text(json.dumps(directory_level_rows, indent=2) + "\n")
     (DATA_DIR / "loc_exclusions.json").write_text(json.dumps(exclusion_rows, indent=2) + "\n")
-    (DATA_DIR / "loc_by_component.json").write_text(json.dumps(component_rows, indent=2) + "\n")
     write_csv(DATA_DIR / "loc_by_extension.csv", extension_rows, ["name", "files", "physical_lines", "code_lines", "removed_lines", "code_percent"])
     write_csv(DATA_DIR / "loc_by_directory.csv", all_directory_rows, ["name", "level", "files", "physical_lines", "code_lines", "removed_lines", "code_percent"])
     write_csv(DATA_DIR / "loc_by_directory_levels_1_4.csv", directory_level_rows, ["name", "level", "files", "physical_lines", "code_lines", "removed_lines", "code_percent"])
     write_csv(DATA_DIR / "loc_exclusions.csv", exclusion_rows, ["name", "files", "physical_lines", "code_lines", "removed_lines", "code_percent"])
-    write_csv(DATA_DIR / "loc_by_component.csv", component_rows, ["name", "description", "files", "physical_lines", "code_lines", "removed_lines", "code_percent"])
 
 
 def html_rows(rows: list[dict[str, object]], include_level: bool = False) -> str:
@@ -320,23 +267,6 @@ def html_rows(rows: list[dict[str, object]], include_level: bool = False) -> str
     return "\n".join(output)
 
 
-def component_html_rows(rows: list[dict[str, object]]) -> str:
-    output = []
-    for row in rows:
-        output.append(
-            "<tr>"
-            f"<td>{escape(str(row['name']))}</td>"
-            f"<td>{escape(str(row.get('description', '')))}</td>"
-            f"<td class=\"num\">{fmt(int(row['files']))}</td>"
-            f"<td class=\"num\">{fmt(int(row['physical_lines']))}</td>"
-            f"<td class=\"num\">{fmt(int(row['code_lines']))}</td>"
-            f"<td class=\"num\">{fmt(int(row['removed_lines']))}</td>"
-            f"<td class=\"num\">{pct(float(row['code_percent']))}</td>"
-            "</tr>"
-        )
-    return "\n".join(output)
-
-
 def write_html(payload: dict[str, object]) -> None:
     summary = payload["summary"]
     totals = summary["totals"]
@@ -344,7 +274,6 @@ def write_html(payload: dict[str, object]) -> None:
     extension_rows = payload["extension_rows"]
     directory_rows = payload["directory_level_rows"]
     exclusion_rows = payload["exclusion_rows"]
-    component_rows = payload["component_rows"]
     directory_data_json = json.dumps(directory_rows, separators=(",", ":"))
     totals_json = json.dumps(totals, separators=(",", ":"))
     total_code = int(totals["code_lines"])
@@ -445,17 +374,6 @@ def write_html(payload: dict[str, object]) -> None:
       </section>
 
       <section>
-        <h2>LOC By Maintained Component</h2>
-        <div class=\"section-body\">
-          <p class=\"note\">Components are defined in <code>component_config.json</code>. Use directory prefixes for clean ownership and file patterns for mixed control-plane folders.</p>
-        </div>
-        <table>
-          <thead><tr><th>Component</th><th>Description</th><th class=\"num\">Files</th><th class=\"num\">Physical Lines</th><th class=\"num\">Code Lines</th><th class=\"num\">Removed Comments / Blank</th><th class=\"num\">Code %</th></tr></thead>
-          <tbody>{component_html_rows(component_rows)}</tbody>
-        </table>
-      </section>
-
-      <section>
         <h2>Directory Filter Data</h2>
         <div class=\"section-body\">
           <p class=\"note\">These project-local exports preserve directory levels and cumulative parent totals.</p>
@@ -463,8 +381,6 @@ def write_html(payload: dict[str, object]) -> None:
             <a href=\"data/loc_by_directory.csv\">Full directory CSV</a>
             <a href=\"data/loc_by_directory_levels_1_4.csv\">Levels 1-4 CSV</a>
             <a href=\"data/loc_by_directory.json\">Levels 1-4 JSON</a>
-            <a href=\"data/loc_by_component.csv\">Component CSV</a>
-            <a href=\"data/loc_by_component.json\">Component JSON</a>
             <a href=\"data/loc_by_extension.csv\">Extension CSV</a>
             <a href=\"data/loc_exclusions.csv\">Exclusion CSV</a>
             <a href=\"data/loc_exclusions.json\">Exclusion JSON</a>
@@ -476,8 +392,8 @@ def write_html(payload: dict[str, object]) -> None:
       <section>
         <h2>Usage Examples</h2>
         <div class=\"section-body examples\">
-          <div class=\"example\"><strong>Maintain NAT LOC</strong><p>Edit <code>component_config.json</code>. Keep clean code as <code>include_paths</code>, and add precise <code>include_file_patterns</code> for mixed folders such as <code>Xpix/pix</code> and <code>Xpix/pix/cmd</code>.</p></div>
-          <div class=\"example\"><strong>Explore control-plane folders</strong><p>Set the mode to <b>Include only checked directories</b>, search for <code>Xpix/pix/cmd</code>, then check the matching row. The KPI cards adjust to show only that directory rollup.</p></div>
+          <div class=\"example\"><strong>Include only <code>data-plane</code></strong><p>Set the mode to <b>Include only checked directories</b>, search for <code>data-plane</code>, then check the <code>data-plane</code> row. The KPI cards adjust to show only that directory rollup.</p></div>
+          <div class=\"example\"><strong>Exclude <code>Xpix</code> and <code>ios_comp</code></strong><p>Keep the mode as <b>Exclude checked directories</b>, check the <code>Xpix</code> and <code>ios_comp</code> rows, and the KPI cards subtract both directory rollups from the scanned total.</p></div>
         </div>
       </section>
 
@@ -504,8 +420,7 @@ def write_html(payload: dict[str, object]) -> None:
         <div class=\"section-body method\">
           <p class=\"note\">Scope includes C-family regular files under {escape(str(summary['root']))}. Excluded paths: .git, bazel-* and obj-* output directories, unit-test/unit_test/unittest trees, flashpoint_analysis, and loc_analysis. Symlinked source files are excluded to match find -type f behavior.</p>
           <p class=\"note\">The code-line counter removes blank lines, // comments, and C-style /* ... */ block comments before counting lines with remaining non-whitespace content. It is an engineering LOC estimate, not a compiler AST metric.</p>
-          <code>python3 loc_analysis/generate_loc_report.py
-LOC_SOURCE_ROOT=/workspace/palugu/101main python3 loc_analysis/generate_loc_report.py</code>
+          <code>python3 loc_analysis/generate_loc_report.py</code>
         </div>
       </section>
 
@@ -646,8 +561,8 @@ LOC_SOURCE_ROOT=/workspace/palugu/101main python3 loc_analysis/generate_loc_repo
 
 
 def main() -> None:
-    total, by_extension, by_directory, by_exclusion, by_component, components = build_data()
-    payload = make_payload(total, by_extension, by_directory, by_exclusion, by_component, components)
+    total, by_extension, by_directory, by_exclusion = build_data()
+    payload = make_payload(total, by_extension, by_directory, by_exclusion)
     write_data_files(payload)
     write_html(payload)
     print(f"Generated {OUT_DIR / 'index.html'}")

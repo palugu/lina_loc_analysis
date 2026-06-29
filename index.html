@@ -96,17 +96,6 @@
       </section>
 
       <section>
-        <h2>LOC By Maintained Component</h2>
-        <div class="section-body">
-          <p class="note">Components are defined in <code>component_config.json</code>. Use directory prefixes for clean ownership and file patterns for mixed control-plane folders.</p>
-        </div>
-        <table>
-          <thead><tr><th>Component</th><th>Description</th><th class="num">Files</th><th class="num">Physical Lines</th><th class="num">Code Lines</th><th class="num">Removed Comments / Blank</th><th class="num">Code %</th></tr></thead>
-          <tbody><tr><td>NAT</td><td>Initial NAT component scope. Keep data-plane as a clean directory include, and maintain mixed control-plane coverage with file patterns under Xpix/pix and Xpix/pix/cmd.</td><td class="num">1,338</td><td class="num">847,941</td><td class="num">570,628</td><td class="num">277,313</td><td class="num">67.3%</td></tr></tbody>
-        </table>
-      </section>
-
-      <section>
         <h2>Directory Filter Data</h2>
         <div class="section-body">
           <p class="note">These project-local exports preserve directory levels and cumulative parent totals.</p>
@@ -114,8 +103,6 @@
             <a href="data/loc_by_directory.csv">Full directory CSV</a>
             <a href="data/loc_by_directory_levels_1_4.csv">Levels 1-4 CSV</a>
             <a href="data/loc_by_directory.json">Levels 1-4 JSON</a>
-            <a href="data/loc_by_component.csv">Component CSV</a>
-            <a href="data/loc_by_component.json">Component JSON</a>
             <a href="data/loc_by_extension.csv">Extension CSV</a>
             <a href="data/loc_exclusions.csv">Exclusion CSV</a>
             <a href="data/loc_exclusions.json">Exclusion JSON</a>
@@ -127,8 +114,8 @@
       <section>
         <h2>Usage Examples</h2>
         <div class="section-body examples">
-          <div class="example"><strong>Maintain NAT LOC</strong><p>Edit <code>component_config.json</code>. Keep clean code as <code>include_paths</code>, and add precise <code>include_file_patterns</code> for mixed folders such as <code>Xpix/pix</code> and <code>Xpix/pix/cmd</code>.</p></div>
-          <div class="example"><strong>Explore control-plane folders</strong><p>Set the mode to <b>Include only checked directories</b>, search for <code>Xpix/pix/cmd</code>, then check the matching row. The KPI cards adjust to show only that directory rollup.</p></div>
+          <div class="example"><strong>Include only <code>data-plane</code></strong><p>Set the mode to <b>Include only checked directories</b>, search for <code>data-plane</code>, then check the <code>data-plane</code> row. The KPI cards adjust to show only that directory rollup.</p></div>
+          <div class="example"><strong>Exclude <code>Xpix</code> and <code>ios_comp</code></strong><p>Keep the mode as <b>Exclude checked directories</b>, check the <code>Xpix</code> and <code>ios_comp</code> rows, and the KPI cards subtract both directory rollups from the scanned total.</p></div>
         </div>
       </section>
 
@@ -1701,8 +1688,7 @@
         <div class="section-body method">
           <p class="note">Scope includes C-family regular files under /workspace/palugu/101main. Excluded paths: .git, bazel-* and obj-* output directories, unit-test/unit_test/unittest trees, flashpoint_analysis, and loc_analysis. Symlinked source files are excluded to match find -type f behavior.</p>
           <p class="note">The code-line counter removes blank lines, // comments, and C-style /* ... */ block comments before counting lines with remaining non-whitespace content. It is an engineering LOC estimate, not a compiler AST metric.</p>
-          <code>python3 loc_analysis/generate_loc_report.py
-LOC_SOURCE_ROOT=/workspace/palugu/101main python3 loc_analysis/generate_loc_report.py</code>
+          <code>python3 loc_analysis/generate_loc_report.py</code>
         </div>
       </section>
 

@@ -1,2 +1,0 @@
-name,description,files,physical_lines,code_lines,removed_lines,code_percent
-NAT,"Initial NAT component scope. Keep data-plane as a clean directory include, and maintain mixed control-plane coverage with file patterns under Xpix/pix and Xpix/pix/cmd.",1338,847941,570628,277313,67.3
